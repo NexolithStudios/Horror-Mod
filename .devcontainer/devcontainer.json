@@ -49,7 +49,6 @@
         "workbench.colorTheme": "Dark Modern",
         "workbench.iconTheme": "vscode-modern-icons",
         "editor.fontFamily": "monospace",
-        "editor.fontLigatures": true,
         "editor.fontSize": 14,
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
