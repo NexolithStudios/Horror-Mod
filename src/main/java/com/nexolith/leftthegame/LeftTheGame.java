@@ -1,0 +1,25 @@
+package com.nexolith.leftthegame;
+
+import com.mojang.logging.LogUtils;
+import com.nexolith.leftthegame.fake.FakePeople;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import org.slf4j.Logger;
+
+@Mod(LeftTheGame.MOD_ID)
+public final class LeftTheGame {
+
+  public static final String MOD_ID = "leftthegame";
+  public static final Logger LOGGER = LogUtils.getLogger();
+
+  public LeftTheGame() {
+    NeoForge.EVENT_BUS.addListener(DebugCommand::register);
+    NeoForge.EVENT_BUS.addListener(FakePeople::onTick);
+    NeoForge.EVENT_BUS.addListener(FakePeople::onLogin);
+  }
+
+  public static ResourceLocation id(String path) {
+    return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+  }
+}

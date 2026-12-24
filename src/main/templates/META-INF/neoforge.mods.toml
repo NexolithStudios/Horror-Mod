@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="Nexolith Studios"
-description="The world is still Minecraft. But something is wrong with it."
+description="Someone joined your world."
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
