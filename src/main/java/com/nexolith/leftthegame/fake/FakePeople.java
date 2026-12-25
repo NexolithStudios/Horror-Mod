@@ -1,5 +1,6 @@
 package com.nexolith.leftthegame.fake;
 
+import com.nexolith.leftthegame.Look;
 import com.nexolith.leftthegame.memory.WorldMemory;
 import java.util.List;
 import java.util.Optional;
@@ -10,12 +11,13 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Joining, dying and leaving */
 public final class FakePeople {
 
   /** One for each part the Collector takes before it wants yours */
-  private static final int REGULARS = 5;
+  public static final int REGULARS = 5;
 
   public static List<FakePerson> online(MinecraftServer server) {
     return WorldMemory.get(server)
@@ -52,6 +54,7 @@ public final class FakePeople {
     person.dead = true;
     person.leaveIn = server.overworld().getRandom().nextInt(60, 160);
     WorldMemory.get(server).setDirty();
+    PacketDistributor.sendToAllPlayers(Look.of(server));
     say(
       server,
       Component.translatable("death.attack.generic", person.displayName())
@@ -72,6 +75,7 @@ public final class FakePeople {
     WorldMemory memory = WorldMemory.get(server);
     memory.people.clear();
     memory.setDirty();
+    PacketDistributor.sendToAllPlayers(Look.of(server));
   }
 
   public static void onTick(ServerTickEvent.Post event) {
@@ -86,6 +90,7 @@ public final class FakePeople {
   public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       player.connection.send(TabList.add(online(player.server)));
+      PacketDistributor.sendToPlayer(player, Look.of(player.server));
     }
   }
 

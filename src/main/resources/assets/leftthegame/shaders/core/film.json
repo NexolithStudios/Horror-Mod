@@ -1,0 +1,11 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "leftthegame:film",
+  "samplers": [{ "name": "SceneSampler" }, { "name": "GlowSampler" }],
+  "uniforms": [
+    { "name": "Grain", "type": "float", "count": 1, "values": [0] },
+    { "name": "Strength", "type": "float", "count": 1, "values": [0] },
+    { "name": "ScreenSize", "type": "float", "count": 2, "values": [0] },
+    { "name": "GameTime", "type": "float", "count": 1, "values": [0] }
+  ]
+}

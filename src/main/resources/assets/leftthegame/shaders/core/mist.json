@@ -1,0 +1,23 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "leftthegame:mist",
+  "samplers": [{ "name": "SceneSampler" }, { "name": "DepthSampler" }],
+  "uniforms": [
+    { "name": "View", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "InvView", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "LampsA", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "LampsB", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "LightDir", "type": "float", "count": 3, "values": [0] },
+    { "name": "LightColor", "type": "float", "count": 3, "values": [0] },
+    { "name": "NearColor", "type": "float", "count": 3, "values": [0] },
+    { "name": "FarColor", "type": "float", "count": 3, "values": [0] },
+    { "name": "Cam", "type": "float", "count": 3, "values": [0] },
+    { "name": "Open", "type": "float", "count": 1, "values": [0] },
+    { "name": "Dark", "type": "float", "count": 1, "values": [0] },
+    { "name": "Density", "type": "float", "count": 1, "values": [0] },
+    { "name": "Strength", "type": "float", "count": 1, "values": [0] },
+    { "name": "FogColor", "type": "float", "count": 4, "values": [0] },
+    { "name": "FogEnd", "type": "float", "count": 1, "values": [0] },
+    { "name": "GameTime", "type": "float", "count": 1, "values": [0] }
+  ]
+}
