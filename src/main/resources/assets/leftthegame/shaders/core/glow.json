@@ -2,7 +2,5 @@
   "vertex": "minecraft:blit_screen",
   "fragment": "leftthegame:glow",
   "samplers": [{ "name": "SceneSampler" }],
-  "uniforms": [
-    { "name": "Step", "type": "float", "count": 2, "values": [0] }
-  ]
+  "uniforms": [{ "name": "Step", "type": "float", "count": 2, "values": [0] }]
 }

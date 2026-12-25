@@ -12,6 +12,12 @@ public final class Config {
     "shaders",
     true
   );
+
+  public static final ModConfigSpec.BooleanValue HELD_LIGHT = BUILDER.define(
+    "held_light",
+    true
+  );
+
   /** Both in percent */
   public static final ModConfigSpec.IntValue FOG = BUILDER.defineInRange(
     "fog",

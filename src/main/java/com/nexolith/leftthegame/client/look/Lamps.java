@@ -1,5 +1,6 @@
 package com.nexolith.leftthegame.client.look;
 
+import com.nexolith.leftthegame.client.held.Glow;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -17,9 +18,9 @@ import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 /** The warm lights you can see, which glow in the fog */
-final class Lamps {
+public final class Lamps {
 
-  private static final Pattern COLD = Pattern.compile(
+  public static final Pattern COLD = Pattern.compile(
     "soul|sea_lantern|end_rod|portal|beacon|conduit"
   );
   /** How far each one has faded in, so none of them pop */
@@ -70,9 +71,12 @@ final class Lamps {
   }
 
   /** Where each is from the camera and how bright it is, four to a matrix */
-  static Matrix4f[] pack(Vec3 camera) {
+  static Matrix4f[] pack(Vec3 camera, float partial) {
     Matrix4f[] packed = { new Matrix4f().zero(), new Matrix4f().zero() };
     int i = 0;
+    for (Vector4f held : Glow.warm(camera, partial)) {
+      if (i < 3) packed[0].setColumn(i++, held);
+    }
     for (var lamp : GLOW.entrySet()) {
       if (i == 8) break;
       var at = lamp.getKey().getCenter().subtract(camera).toVector3f();

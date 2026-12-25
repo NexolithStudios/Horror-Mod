@@ -2,6 +2,9 @@ package com.nexolith.leftthegame.client;
 
 import com.nexolith.leftthegame.Config;
 import com.nexolith.leftthegame.LeftTheGame;
+import com.nexolith.leftthegame.client.held.Glow;
+import com.nexolith.leftthegame.client.held.Held;
+import com.nexolith.leftthegame.client.held.Swing;
 import com.nexolith.leftthegame.client.look.Mist;
 import com.nexolith.leftthegame.client.look.Shaders;
 import net.neoforged.api.distmarker.Dist;
@@ -24,6 +27,10 @@ public final class LeftTheGameClient {
       ConfigurationScreen::new
     );
     modBus.addListener(Shaders::register);
+    NeoForge.EVENT_BUS.addListener(Glow::onTick);
+    NeoForge.EVENT_BUS.addListener(Glow::onChunk);
+    NeoForge.EVENT_BUS.addListener(Swing::onTick);
+    NeoForge.EVENT_BUS.addListener(Held::onHand);
     NeoForge.EVENT_BUS.addListener(Mist::onTick);
     NeoForge.EVENT_BUS.addListener(Mist::onWorld);
     NeoForge.EVENT_BUS.addListener(Mist::onHud);

@@ -9,6 +9,9 @@ displayName="${mod_name}"
 authors="Nexolith Studios"
 description="Someone joined your world."
 
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

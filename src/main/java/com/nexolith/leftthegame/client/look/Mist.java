@@ -93,7 +93,7 @@ public final class Mist {
     float density = (Mth.lerp(fog, thin, 0.056F) * Config.FOG.get()) / 100;
 
     Vec3 camera = event.getCamera().getPosition();
-    Matrix4f[] lamps = Lamps.pack(camera);
+    Matrix4f[] lamps = Lamps.pack(camera, partial);
     Matrix4f view = new Matrix4f(event.getProjectionMatrix());
     view.mul(event.getModelViewMatrix());
     // Fabulous graphics wipes the depth, but its water layer keeps a copy

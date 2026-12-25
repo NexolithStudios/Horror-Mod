@@ -1,6 +1,7 @@
 {
   "leftthegame.configuration.shaders": "Fog and light",
   "leftthegame.configuration.shaders.tooltip": "Turns itself off while a shader pack is on",
+  "leftthegame.configuration.held_light": "Light from held torches",
   "leftthegame.configuration.fog": "Fog amount",
   "leftthegame.configuration.grain": "Film grain"
 }
