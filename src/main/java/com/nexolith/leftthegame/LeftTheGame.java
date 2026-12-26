@@ -17,6 +17,8 @@ public final class LeftTheGame {
   public LeftTheGame(IEventBus modBus) {
     modBus.addListener(Look::register);
     NeoForge.EVENT_BUS.addListener(DebugCommand::register);
+    NeoForge.EVENT_BUS.addListener(Look::onStart);
+    NeoForge.EVENT_BUS.addListener(Look::onTick);
     NeoForge.EVENT_BUS.addListener(FakePeople::onTick);
     NeoForge.EVENT_BUS.addListener(FakePeople::onLogin);
   }

@@ -13,6 +13,15 @@ public final class Config {
     true
   );
 
+  /** Low is for weaker PCs. It looks almost the same, only rougher */
+  public enum Quality {
+    HIGH,
+    LOW,
+  }
+
+  public static final ModConfigSpec.EnumValue<Quality> QUALITY =
+    BUILDER.defineEnum("quality", Quality.HIGH);
+
   public static final ModConfigSpec.BooleanValue HELD_LIGHT = BUILDER.define(
     "held_light",
     true
@@ -33,4 +42,8 @@ public final class Config {
   );
 
   public static final ModConfigSpec SPEC = BUILDER.build();
+
+  public static boolean low() {
+    return QUALITY.get() == Quality.LOW;
+  }
 }

@@ -1,0 +1,20 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "leftthegame:finish",
+  "samplers": [
+    { "name": "SceneSampler" },
+    { "name": "GlowSampler" },
+    { "name": "DepthSampler" }
+  ],
+  "uniforms": [
+    { "name": "Shadows", "type": "float", "count": 3, "values": [0] },
+    { "name": "Lights", "type": "float", "count": 3, "values": [0] },
+    { "name": "HandLight", "type": "float", "count": 3, "values": [0] },
+    { "name": "Exposure", "type": "float", "count": 1, "values": [0] },
+    { "name": "Color", "type": "float", "count": 1, "values": [0] },
+    { "name": "Full", "type": "float", "count": 1, "values": [0] },
+    { "name": "Bloom", "type": "float", "count": 1, "values": [0] },
+    { "name": "Grain", "type": "float", "count": 1, "values": [0] },
+    { "name": "Clock", "type": "float", "count": 1, "values": [0] }
+  ]
+}

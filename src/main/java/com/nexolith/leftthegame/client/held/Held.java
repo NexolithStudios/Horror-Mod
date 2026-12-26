@@ -2,6 +2,9 @@ package com.nexolith.leftthegame.client.held;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.nexolith.leftthegame.client.look.Film;
+import com.nexolith.leftthegame.client.look.Frame;
+import com.nexolith.leftthegame.client.look.Light;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -57,7 +60,8 @@ public final class Held {
     PoseStack pose = event.getPoseStack();
     MultiBufferSource buffers = event.getMultiBufferSource();
     float hit = Mth.sin(Mth.sqrt(event.getSwingProgress()) * Mth.PI) * 0.25F;
-    low += Mth.sin((player.tickCount + partial()) * 0.07F) * 0.012F;
+    float time = player.tickCount + Frame.partial(player);
+    low += Mth.sin(time * 0.07F) * 0.012F;
 
     pose.pushPose();
     Vector3f elbow;
@@ -111,7 +115,7 @@ public final class Held {
     // Undo the arm's own turn, so down is really down
     pose.mulPose(turn.conjugate());
     pose.mulPose(Axis.ZP.rotationDegrees(180));
-    var world = new Quaternionf().rotationY(yaw(holder, partial()) + Mth.PI);
+    var world = new Quaternionf().rotationY(yaw(holder) + Mth.PI);
     draw(holder, state, right ? 1 : -1, world, pose, buffers, light);
     pose.popPose();
     return true;
@@ -128,7 +132,7 @@ public final class Held {
     int light
   ) {
     boolean hangs = hangs(state);
-    Vector3f down = Swing.down(holder, partial()).toVector3f().rotate(turn);
+    Vector3f down = Swing.down(holder).toVector3f().rotate(turn);
     var lean = hangs
       ? new Quaternionf().rotationTo(DOWN, down).rotateY(0.6F)
       : new Quaternionf()
@@ -140,7 +144,10 @@ public final class Held {
     pose.scale(0.93F, 0.93F, 0.93F);
     pose.translate(-0.5F, hangs ? -0.9F : -0.2F, -0.5F);
     boolean out = Glow.of(holder, state) == 0;
-    int bright = out ? light : LightTexture.pack(15, LightTexture.sky(light));
+    int sky = LightTexture.sky(light);
+    // Below open sky it would be white instead of warm
+    if (Film.drawing()) sky = Math.min(sky, 14);
+    int bright = out ? light : LightTexture.pack(15, sky);
     int overlay = OverlayTexture.NO_OVERLAY;
     MC.getBlockRenderer().renderSingleBlock(
       state,
@@ -174,7 +181,7 @@ public final class Held {
       float x = end ? 0.08F : -0.08F;
       quads
         .addVertex(pose.last(), x, top ? 0.27F : 0, i < 4 ? x : -x)
-        .setColor(-1)
+        .setColor(Light.flame())
         .setUv(
           end ? fire.getU1() : fire.getU0(),
           top ? fire.getV0() : fire.getV1()
@@ -210,25 +217,21 @@ public final class Held {
   }
 
   /** Where the light in that arm is in the world */
-  static Vec3 at(
-    LivingEntity holder,
-    ItemStack stack,
-    int side,
-    float partial
-  ) {
+  static Vec3 at(LivingEntity holder, ItemStack stack, int side) {
+    float partial = Frame.partial(holder);
     BlockState state = stateOf(stack);
     boolean torch = state != null && !hangs(state);
     Vec3 eye = holder.getEyePosition(partial);
     if (holder != MC.player || !MC.options.getCameraType().isFirstPerson()) {
       Vec3 hand = new Vec3(side * -0.5, torch ? 0 : -0.9, 0.5);
-      return eye.add(hand.yRot(-yaw(holder, partial)));
+      return eye.add(hand.yRot(-yaw(holder)));
     }
     // Your own hand is always drawn as if your field of view was 70
     double wide = Math.tan(Math.toRadians(MC.options.fov().get()) / 2) / 0.7;
     double up = torch ? 0 : hangs(state) ? -0.3 : -0.65;
-    // It rises with your hand, once the last item is out of the way
+    // It rises with your hand, once the last item is out of the way. With F1 there's no hand to wait for
     int hand = side > 0 ? 1 : 0;
-    up -= stack.is(SHOWN[hand]) ? LOW[hand] : 1.2;
+    if (!MC.options.hideGui) up -= stack.is(SHOWN[hand]) ? LOW[hand] : 1.2;
     return eye.add(
       new Vec3(side * -0.58 * wide, up * wide, 0.92)
         .xRot(-holder.getViewXRot(partial) * Mth.DEG_TO_RAD)
@@ -254,13 +257,10 @@ public final class Held {
     return hangs(state) ? state.setValue(LanternBlock.HANGING, true) : null;
   }
 
-  private static float yaw(LivingEntity holder, float partial) {
+  private static float yaw(LivingEntity holder) {
+    float partial = Frame.partial(holder);
     return (
       Mth.rotLerp(partial, holder.yBodyRotO, holder.yBodyRot) * Mth.DEG_TO_RAD
     );
-  }
-
-  private static float partial() {
-    return MC.getTimer().getGameTimeDeltaPartialTick(false);
   }
 }

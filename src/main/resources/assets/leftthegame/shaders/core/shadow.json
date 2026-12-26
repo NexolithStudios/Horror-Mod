@@ -1,0 +1,10 @@
+{
+  "vertex": "leftthegame:shadow",
+  "fragment": "leftthegame:shadow",
+  "samplers": [{ "name": "Sampler0" }],
+  "uniforms": [
+    { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "ChunkOffset", "type": "float", "count": 3, "values": [0] }
+  ]
+}

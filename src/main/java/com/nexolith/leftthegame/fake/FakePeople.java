@@ -54,7 +54,6 @@ public final class FakePeople {
     person.dead = true;
     person.leaveIn = server.overworld().getRandom().nextInt(60, 160);
     WorldMemory.get(server).setDirty();
-    PacketDistributor.sendToAllPlayers(Look.of(server));
     say(
       server,
       Component.translatable("death.attack.generic", person.displayName())
@@ -75,7 +74,6 @@ public final class FakePeople {
     WorldMemory memory = WorldMemory.get(server);
     memory.people.clear();
     memory.setDirty();
-    PacketDistributor.sendToAllPlayers(Look.of(server));
   }
 
   public static void onTick(ServerTickEvent.Post event) {

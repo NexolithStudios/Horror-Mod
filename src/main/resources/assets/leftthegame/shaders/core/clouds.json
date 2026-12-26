@@ -1,0 +1,33 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "leftthegame:clouds",
+  "samplers": [{ "name": "NoiseSampler" }, { "name": "BeforeSampler" }],
+  "uniforms": [
+    { "name": "Sun", "type": "float", "count": 3, "values": [0] },
+    { "name": "Moon", "type": "float", "count": 3, "values": [0] },
+    { "name": "SunGlow", "type": "float", "count": 3, "values": [0] },
+    { "name": "MoonGlow", "type": "float", "count": 3, "values": [0] },
+    { "name": "Zenith", "type": "float", "count": 3, "values": [0] },
+    { "name": "Horizon", "type": "float", "count": 3, "values": [0] },
+    { "name": "Away", "type": "float", "count": 3, "values": [0] },
+    { "name": "Night", "type": "float", "count": 1, "values": [0] },
+    { "name": "CloudDir", "type": "float", "count": 3, "values": [0] },
+    { "name": "CloudLight", "type": "float", "count": 3, "values": [0] },
+    { "name": "CloudTop", "type": "float", "count": 3, "values": [0] },
+    { "name": "CloudLow", "type": "float", "count": 3, "values": [0] },
+    { "name": "CloudCam", "type": "float", "count": 3, "values": [0] },
+    { "name": "Shift", "type": "float", "count": 3, "values": [0] },
+    { "name": "Hand", "type": "float", "count": 3, "values": [0] },
+    { "name": "Wind", "type": "float", "count": 3, "values": [0] },
+    { "name": "Keep", "type": "float", "count": 1, "values": [0] },
+    { "name": "Seed", "type": "float", "count": 1, "values": [0] },
+    { "name": "Steps", "type": "float", "count": 1, "values": [0] },
+    { "name": "Cover", "type": "float", "count": 1, "values": [0] },
+    { "name": "Closed", "type": "float", "count": 1, "values": [0] },
+    { "name": "Base", "type": "float", "count": 1, "values": [0] },
+    { "name": "Thick", "type": "float", "count": 1, "values": [0] },
+    { "name": "Murk", "type": "float", "count": 1, "values": [0] },
+    { "name": "Billow", "type": "float", "count": 1, "values": [0] },
+    { "name": "Five", "type": "float", "count": 1, "values": [0] }
+  ]
+}

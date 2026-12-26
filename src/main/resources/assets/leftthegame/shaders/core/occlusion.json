@@ -1,0 +1,14 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "leftthegame:occlusion",
+  "samplers": [
+    { "name": "DepthSampler" },
+    { "name": "SolidSampler" },
+    { "name": "SolidDepthSampler" }
+  ],
+  "uniforms": [
+    { "name": "InvView", "type": "matrix4x4", "count": 16, "values": [0] },
+    { "name": "Low", "type": "float", "count": 1, "values": [0] },
+    { "name": "Flames", "type": "float", "count": 1, "values": [0] }
+  ]
+}
