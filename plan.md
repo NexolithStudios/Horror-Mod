@@ -1,125 +1,88 @@
-I'll check what's left of the old project first, then lay out the new structure.
+# Left the Game
 
-There is an old project here. I'll see what's in it before touching anything.
+A slow-burn horror mod for NeoForge 1.21.1. Fake players with real names and skins join your world. You get to know them, then one dies, and something starts following you.
 
-Mojang's services aren't reachable from this workspace, so I'll use their docs for the limits. The full 1.21.1 source is here, though, so I can check everything else directly.
+It takes about 10 hours (30 in-game days) from the first sign to the ending.
 
-Some existing 1.21.1 horror mods come close to parts of this idea. I'll read what they do, so yours doesn't end up repeating them.
+## Done
 
-The old copies are parked. Before I say your idea is new, I'll check the two mods most likely to overlap with it.
+- [x] Fake players join, leave and die, with real names and skins in Tab
+- [x] Fog, light rays and colors that get 20% worse with every dead regular
+- [x] Torches and lanterns held in 3D that light up blocks
+- [x] The Collector follows you at night
 
-The checks are done and the layout reads well at phone and tablet size. Here's how the pieces fit together:
+## To do, in this order
 
-That's how it runs, and this is the file tree. `leftthegame` is a working name, from the yellow line in chat when a fake dies and leaves.
+- [ ] New skies
+- [ ] Fakes you can meet, with chat
+- [ ] Deformed players
+- [ ] The Collector's disguise
+- [ ] A director that picks who, what and when
+- [ ] True form and ending
+- [ ] Tapes
 
-```text
-com/nexolith/leftthegame/
-├─ LeftTheGame.java          main class
-├─ LeftTheGameClient.java    client setup
-├─ ModConfig.java            flashing, volume, pacing
-├─ DebugCommand.java         /ltg, force any event
-│
-├─ memory/                   what it knows
-│  ├─ WorldMemory.java       saved: players, fakes, dead
-│  ├─ PlayerMemory.java      home, routes, hiding spots
-│  ├─ Habits.java            watches you, fills those in
-│  └─ Reactions.java         what you did after a scare
-│
-├─ director/                 when things happen
-│  ├─ Director.java          picks who, what, when
-│  ├─ Stage.java             unlocks by parts taken
-│  └─ Tension.java           builds up, then backs off
-│
-├─ scare/                    small stuff
-│  ├─ Scare.java             base type
-│  ├─ Scares.java            the list
-│  ├─ SoundScares.java       steps, knocks, breathing
-│  └─ HomeScares.java        doors, torches
-│
-├─ fake/                     who joins
-│  ├─ NameMaker.java         random usernames
-│  ├─ ProfileFinder.java     name → UUID → skin
-│  ├─ ProfilePool.java       keeps a few ready
-│  ├─ FakePerson.java        name, skin, personality
-│  ├─ FakePeople.java        join, leave, die
-│  ├─ TabList.java           vanilla Tab entries
-│  └─ FakeChat.java          slow, short replies
-│
-├─ entity/                   who you see
-│  ├─ ModEntities.java
-│  ├─ SkinnedEntity.java     base for all three
-│  ├─ FakePlayerEntity.java
-│  ├─ DeformedEntity.java
-│  ├─ CollectorEntity.java   the main one
-│  └─ ai/
-│     ├─ HumanLook.java      turns like a mouse
-│     ├─ HumanMove.java      sprints, jumps, stops
-│     ├─ ChoreGoal.java      chops, mines, eats
-│     └─ FollowGoal.java     watches, follows, vanishes
-│
-├─ net/
-│  ├─ ModNetwork.java
-│  ├─ ScarePayload.java      scares only one player gets
-│  └─ ChatLinePayload.java   fake chat, no grey bar
-│
-├─ sound/ModSounds.java
-│
-└─ client/
-   ├─ ClientScares.java      plays those scares
-   ├─ ScreenEffects.java     fog, dark, distortion
-   └─ render/
-      ├─ SkinnedRenderer.java    vanilla player model
-      ├─ DeformedRenderer.java
-      ├─ CollectorRenderer.java
-      ├─ Deformation.java        stretch, bend, remove
-      └─ SkinPatcher.java        joins stolen parts
+## The fakes
 
-resources/
-├─ META-INF/accesstransformer.cfg
-├─ assets/leftthegame/
-│  ├─ lang/  sounds/  sounds.json
-│  ├─ deformations/*.json    tweak, F3+T, look again
-│  └─ shaders/post/*.json    screen effects
-└─ data/leftthegame/fakes/
-   ├─ names.json             word lists for usernames
-   └─ chat.json              what fakes say
-```
+- Five regulars keep coming back for days, so you know them before they die. Strangers join once and leave.
+- In single player the first one joins late, because anyone joining there is instantly wrong.
+- They repeat things you typed days ago. That's only saved in the world folder.
+- They use real names and skins but their own UUIDs, so the real person can still join your server.
 
-Each player gets their own memory, and it's used against them: it waits on your route home, checks your usual hiding spots first, and repeats scares that worked.
+## The Collector
 
-**Build the fakes first**
+- He kills the regulars one by one and takes a body part from each. The last part he wants is your head.
+- He follows you on some nights. The first two are quiet and the third is certain. After that, every dead regular makes it more likely and brings him closer.
+- He's a black shape with a red glow in the fog, and he leaves when you stare or walk up to him.
+- Flames lean away from him, and your bed says it isn't safe until he's been. He doesn't go into caves.
+- He can't be beaten, and he only kills near the end.
 
-I read up on five similar mods. Tracking your routes and habits is already Understudy's thing, and fake join messages and a double of you are already in The Last One Here. None of the five pages mention people with real skins who live in your world for days, die, and come back deformed. That part is yours.
+## Deformed players
 
-**Add**
+- Dead regulars come back without the part he took, still wearing their own skin.
+- They never join, chat or show up in Tab.
 
-- **The Collector:** this is the main entity. It starts blank, and each fake it kills gives it one body part, still wearing that person's skin. The fake comes back deformed around what's missing. Five fakes give it a torso, arms and legs, and the last part it needs is your head.
-- **Regulars:** the same few people keep joining for days, so you know them before they die. In single player the first should come late, since anyone joining is instantly wrong.
-- **Chat memory:** a fake repeats something you typed days ago. It's only saved in the world folder.
+## The disguise
 
-**Cut from ChatGPT's plan**
+He joins as a dead regular, the one you spent the most time near. The only thing wrong with the skin is that the face is missing.
 
-- **GeckoLib:** every entity uses the player model, so there's nothing to make in Blockbench.
-- **Shader support:** 1.21.1 can already warp and tint the screen, and anyone who wants shader packs can run Iris.
-- **World generation:** it has nothing to do with being followed and learned.
-- **Voices calling for help:** chat does this without recordings.
+| Dead regulars | His name | What he does | What he types |
+| --- | --- | --- | --- |
+| 3 | an obvious typo | doesn't hide the missing face | that person's old lines |
+| 4 | one letter off | keeps his back to you | other people's lines |
+| 5 | perfect | lets you get close, then turns around | your own lines |
 
-**Tweaks to your fakes**
+When you see the face, chat says he left and his name is gone from Tab, but he's still standing there. On a server, only the player he's following can see that the face is missing.
 
-- **Names:** these come from word lists plus numbers. Eight random letters is 209 billion possible names, so almost none would exist.
-- **Lookups:** we can only ask Mojang about 200 times every two minutes, so a few people get fetched early and saved. I couldn't reach Mojang from here, so the hit rate is untested.
-- **UUID:** a fake uses the real name and skin but its own UUID, so the real person can still join your server.
-- **Tab:** this is the vanilla list. In single player it starts working by itself once a second name is on it.
+## True form and ending
 
-**Questions** (say "go" to take all my picks)
+- He's 5 to 6 blocks tall, lanky and broken, and his skin is mixed from everyone he killed in this world.
+- The first two times you meet him he vanishes. The third time he stands up into his true form, and from then on he can kill you.
+- If he gets you, he joins as you, and your name is in Tab twice.
 
-1. Is Left the Game a good name? I moved off Something Is Wrong because QuickWhispers, another NeoForge 1.21.1 horror mod, has almost the same line as its tagline.
-2. Does the Collector work as the main entity, or do you have your own look in mind?
-3. How dangerous is it? My pick: it only kills you near the end, you can't beat it, and nothing breaks your builds. If it gets you, it joins as you, and your name is in Tab twice.
-4. How slow is the burn? My pick: about 10 hours of play (30 in-game days) from first sign to ending.
+## Skies
 
-Once you answer, I'll send the setup block and the first files to type. Want me to put this on a Whiteboard?
+The sun and moon become round while they're below the horizon. The next day a regular asks in chat if they were always like that.
 
-I moved the old project aside instead of deleting it, because there were four copies and none were ever pushed to GitHub.
+| What you see | What it means |
+| --- | --- |
+| A huge moon | he's following you tonight |
+| A swollen sun | there's a red moon tonight |
+| A red moon | someone in Tab dies tonight |
+| A face on the moon | whoever died last |
+| A black sun or moon | today you meet him |
 
-Want me to permanently delete all four old Something Is Wrong folders? That can't be undone.
+The clouds get a quality setting and an off switch.
+
+## Tapes
+
+Conversations we record on a phone, for players to find. Each tape is one sound and one small JSON file, in its own `tape/` folder.
+
+## Rules
+
+- Nothing breaks what you built.
+- No new world generation, and no voices calling for help.
+- The fog and light are Overworld only, and turn off while an Iris shader pack is on.
+
+## Testing
+
+`/ltg join`, `die`, `leave`, `who`, `look <strength> <fog>`, `collector`, `reset`
