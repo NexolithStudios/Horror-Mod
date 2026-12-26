@@ -39,6 +39,7 @@
     { "name": "View", "type": "matrix4x4", "count": 16, "values": [0] },
     { "name": "Light", "type": "float", "count": 3, "values": [0] },
     { "name": "LightColor", "type": "float", "count": 3, "values": [0] },
+    { "name": "Dust", "type": "float", "count": 1, "values": [0] },
     { "name": "SunOrb", "type": "float", "count": 3, "values": [0] },
     { "name": "MoonOrb", "type": "float", "count": 3, "values": [0] },
     { "name": "Shut", "type": "float", "count": 3, "values": [0] },

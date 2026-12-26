@@ -8,35 +8,19 @@
     { "name": "NoiseSampler" }
   ],
   "uniforms": [
-    { "name": "Sun", "type": "float", "count": 3, "values": [0] },
-    { "name": "Moon", "type": "float", "count": 3, "values": [0] },
-    { "name": "Zenith", "type": "float", "count": 3, "values": [0] },
     { "name": "Horizon", "type": "float", "count": 3, "values": [0] },
-    { "name": "Away", "type": "float", "count": 3, "values": [0] },
-    { "name": "Night", "type": "float", "count": 1, "values": [0] },
     { "name": "LevelSampler", "type": "int", "count": 1, "values": [12] },
     { "name": "InvView", "type": "matrix4x4", "count": 16, "values": [0] },
     { "name": "NearMat", "type": "matrix4x4", "count": 16, "values": [0] },
     { "name": "FarMat", "type": "matrix4x4", "count": 16, "values": [0] },
     { "name": "Cam", "type": "float", "count": 3, "values": [0] },
-    { "name": "LampsA", "type": "matrix4x4", "count": 16, "values": [0] },
-    { "name": "LampsB", "type": "matrix4x4", "count": 16, "values": [0] },
     { "name": "Light", "type": "float", "count": 3, "values": [0] },
     { "name": "LightColor", "type": "float", "count": 3, "values": [0] },
     { "name": "TorchLight", "type": "float", "count": 3, "values": [0] },
-    { "name": "FogNear", "type": "float", "count": 3, "values": [0] },
-    { "name": "FogFar", "type": "float", "count": 3, "values": [0] },
-    { "name": "FogLight", "type": "float", "count": 3, "values": [0] },
     { "name": "Dye", "type": "float", "count": 3, "values": [0] },
-    { "name": "Density", "type": "float", "count": 1, "values": [0] },
-    { "name": "Fog", "type": "float", "count": 1, "values": [0] },
-    { "name": "Shafts", "type": "float", "count": 1, "values": [0] },
-    { "name": "Under", "type": "float", "count": 1, "values": [0] },
     { "name": "Sea", "type": "float", "count": 1, "values": [0] },
     { "name": "Clock", "type": "float", "count": 1, "values": [0] },
     { "name": "Low", "type": "float", "count": 1, "values": [0] },
-    { "name": "Beyond", "type": "float", "count": 1, "values": [0] },
-    { "name": "Beat", "type": "float", "count": 1, "values": [0] },
-    { "name": "Wither", "type": "float", "count": 1, "values": [0] }
+    { "name": "Beat", "type": "float", "count": 1, "values": [0] }
   ]
 }

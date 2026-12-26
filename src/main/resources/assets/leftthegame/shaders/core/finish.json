@@ -4,7 +4,8 @@
   "samplers": [
     { "name": "SceneSampler" },
     { "name": "GlowSampler" },
-    { "name": "DepthSampler" }
+    { "name": "DepthSampler" },
+    { "name": "MistSampler" }
   ],
   "uniforms": [
     { "name": "Shadows", "type": "float", "count": 3, "values": [0] },
@@ -14,6 +15,8 @@
     { "name": "Color", "type": "float", "count": 1, "values": [0] },
     { "name": "Full", "type": "float", "count": 1, "values": [0] },
     { "name": "Bloom", "type": "float", "count": 1, "values": [0] },
+    { "name": "Fog", "type": "float", "count": 1, "values": [0] },
+    { "name": "Strength", "type": "float", "count": 1, "values": [0] },
     { "name": "Grain", "type": "float", "count": 1, "values": [0] },
     { "name": "Clock", "type": "float", "count": 1, "values": [0] }
   ]

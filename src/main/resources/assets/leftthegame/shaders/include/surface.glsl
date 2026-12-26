@@ -8,8 +8,12 @@ uniform mat4 NearMat;
 uniform mat4 FarMat;
 uniform vec2 Reach;
 uniform vec3 Cam;
+uniform vec3 Shut;
 
 float most(vec3 v) { return max(v.x, max(v.y, v.z)); }
+
+// What blindness and the darkness of a Warden leave over that far away
+float left(float dist) { return 1.0 - Shut.z * smoothstep(Shut.x, Shut.y, dist); }
 
 vec3 placeOf(vec2 uv, float depth) {
   vec4 p = InvView * vec4(vec3(uv, depth) * 2.0 - 1.0, 1.0);

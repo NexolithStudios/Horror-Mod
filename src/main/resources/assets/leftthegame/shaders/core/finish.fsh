@@ -1,26 +1,20 @@
 #version 150
 #moj_import <leftthegame:common.glsl>
+#moj_import <leftthegame:film.glsl>
 
 uniform sampler2D SceneSampler;
 uniform sampler2D GlowSampler;
 uniform sampler2D DepthSampler;
-uniform vec3 Shadows;
-uniform vec3 Lights;
+uniform sampler2D MistSampler;
 uniform vec3 HandLight;
-uniform float Exposure;
-uniform float Color;
-uniform float Full;
 uniform float Bloom;
+uniform float Fog;
+uniform float Strength;
 uniform float Grain;
 uniform float Clock;
 
 in vec2 texCoord;
 out vec4 fragColor;
-
-// Squeezes light of any strength into what a screen can show, the way film does
-vec3 film(vec3 x) {
-  return clamp(x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-}
 
 void main() {
   // The lens splits colors a little near the corners
@@ -29,16 +23,19 @@ void main() {
   c.r = texture(SceneSampler, texCoord + split).r;
   c.b = texture(SceneSampler, texCoord - split).b;
   c = lin(c);
+  // The colors of the old fog are already the way they should be. Its last number says where it is
+  float ready = Strength > 0.0 ? 1.0 - texelFetch(MistSampler, ivec2(gl_FragCoord.xy), 0).a : 0.0;
   // The game wipes how far away everything is before it draws your hand, so that's all that's left
-  if (texelFetch(DepthSampler, ivec2(gl_FragCoord.xy), 0).r < 1.0) c *= HandLight;
-  c = mix(c, texture(GlowSampler, texCoord).rgb, Bloom);
-  c *= Exposure * mix(1.0, 0.5, smoothstep(0.35, 0.95, length(off * vec2(1.05, 1.0))));
-  float grey = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  // In the dark eyes lose color, but a flame or a red eye keeps all of it
-  float awake = smoothstep(0.05, 0.6, max(c.r, max(c.g, c.b)));
-  c = mix(vec3(grey), c, mix(Color, Full, awake));
-  c *= mix(Shadows, Lights, smoothstep(0.0, 0.25, grey));
-  c = enc(film(c));
+  if (texelFetch(DepthSampler, ivec2(gl_FragCoord.xy), 0).r < 1.0) {
+    c *= HandLight;
+    ready = 0.0;
+  }
+  c = mix(c, texture(GlowSampler, texCoord).rgb, Bloom * (1.0 - ready));
+  c *= Exposure * mix(1.0, 0.5, smoothstep(0.35, 0.95, length(off * vec2(1.05, 1.0))) * (1.0 - Fog));
+  float grey = dot(c, GREY);
+  c = develop(c, ready);
+  // Thick fog closes in from all corners
+  c *= 1.0 - smoothstep(0.35, 0.95, length(off * vec2(1.05, 1.15))) * 0.75 * Fog;
   // A bit of grain stays even at 0 percent, or dark skies would show steps
   float seed = fract(Clock * 7.13) * 61.0;
   float grain = hash1(vec3(gl_FragCoord.xy, seed)) + hash1(vec3(gl_FragCoord.xy, seed + 7.0)) - 1.0;

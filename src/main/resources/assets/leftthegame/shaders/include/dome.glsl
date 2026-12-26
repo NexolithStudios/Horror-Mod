@@ -7,6 +7,9 @@ uniform float Base;
 uniform float Thick;
 uniform float Age;
 uniform vec3 Flash;
+uniform vec3 Light;
+uniform vec3 LightColor;
+uniform float Dust;
 
 const float EARTH = 14000.0;
 
@@ -25,6 +28,13 @@ vec4 clouds(vec3 dir) {
 // The sun and the moon are so bright that they still show through thin clouds
 float peeks(float through) {
   return pow(through, 0.45) * smoothstep(0.0, 0.15, through);
+}
+
+// Dust in front of the clouds lights up around the sun and the moon, most of all low down
+vec3 dusty(vec3 dir) {
+  float c = dot(dir, Light), up = max(dir.y, 0.0) * 3.0 + 1e-3;
+  float deep = Dust * 140.0 * mix(1.0, 0.3, smoothstep(0.0, 0.28, dir.y)) * (1.0 - exp(-up)) / up;
+  return LightColor * (hg(c, 0.78) + 0.5 * hg(c, 0.2)) * (1.0 - exp(-deep)) * 0.7;
 }
 
 // Lightning in and behind the clouds, too far away to hear. A clear sky lets even more of it through

@@ -11,11 +11,8 @@ uniform sampler2D SkySampler;
 uniform sampler2D NoiseSampler;
 uniform sampler2D DyeSampler;
 uniform mat4 View;
-uniform vec3 Light;
-uniform vec3 LightColor;
 uniform vec3 SunOrb;
 uniform vec3 MoonOrb;
-uniform vec3 Shut;
 uniform vec3 Dye;
 uniform float SunSize;
 uniform float MoonSize;
@@ -29,9 +26,6 @@ uniform float Beat;
 
 in vec2 texCoord;
 out vec4 fragColor;
-
-// What blindness and the darkness of a Warden leave over that far away
-float left(float dist) { return 1.0 - Shut.z * smoothstep(Shut.x, Shut.y, dist); }
 
 vec4 hazeAt(float depth) {
   vec2 size = vec2(textureSize(HazeSampler, 0)), grown = vec2(textureSize(DepthSampler, 0)) / size;
@@ -76,7 +70,7 @@ vec2 drops(vec2 p) {
 vec3 skyIn(vec3 ray) {
   vec3 dir = normalize(vec3(ray.x, max(ray.y, 0.01), ray.z));
   vec4 cloud = clouds(dir);
-  return (backdrop(dir) * cloud.a + cloud.rgb + flash(dir, cloud.a)) * (1.0 - Shut.z);
+  return (backdrop(dir) * cloud.a + cloud.rgb + dusty(dir) + flash(dir, cloud.a)) * (1.0 - Shut.z);
 }
 
 // The waves blur sun and moon, so from below they're only bright spots
@@ -245,16 +239,17 @@ void main() {
       vec3 n = straight(normalAt(DepthSampler, px, vec2(textureSize(DepthSampler, 0)), p));
       color = abs(n.y) < 0.5 ? falls(p, n, p / dist, dist) : water(p, p / dist, dist, depth, color);
     } else if (lit.a > 0.05) color = puddle(p, p / dist, dist, lit.a / 0.9, color);
-    // From high up you see where the land ends, so there it fades away earlier
-    float from = mix(0.78, 0.5, smoothstep(40.0, 140.0, Cam.y - 63.0));
-    float edge = smoothstep(Edge * from, Edge * 0.97, length(p.xz));
+    // Where the land ends it fades into the sky, just as far away as in the normal game
+    float edge = smoothstep(Edge * 0.9, Edge, length(p.xz));
     color = mix(color, lin(texelFetch(SkySampler, px, 0).rgb), edge);
   } else if (lit.a > 0.0) color = sea(color, lit.a / 0.9);
-  if (Under > 0.0) color *= exp(-vec3(0.22, 0.07, 0.05) / Dye * dist);
-  vec4 haze = hazeAt(depth);
-  // Blindness and the darkness of a Warden come closer from all sides. Far fog goes dark with the sky
-  haze.rgb *= 1.0 - Shut.z * min(dist / 24.0, 1.0);
-  color = color * haze.a + haze.rgb;
+  if (Under > 0.0) {
+    color *= exp(-vec3(0.22, 0.07, 0.05) / Dye * dist);
+    vec4 haze = hazeAt(depth);
+    // Blindness and the darkness of a Warden come closer from all sides
+    haze.rgb *= 1.0 - Shut.z * min(dist / 24.0, 1.0);
+    color = color * haze.a + haze.rgb;
+  }
   color *= left(dist);
   fragColor = vec4(enc(color), 1.0);
 }

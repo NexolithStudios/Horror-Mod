@@ -10,6 +10,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -79,7 +80,8 @@ public record Look(int dead, Night night, float fog)
       .filter(person -> person.dead)
       .count();
     ServerLevel world = server.overworld();
-    long day = world.getDayTime() / 24000;
+    // A night only ends at noon, or its fog would be gone the moment the sun comes up
+    long day = (world.getDayTime() - 6000) / 24000;
     // The same dice every time you ask about the same night
     long seed = HashCommon.mix(world.getSeed() + day);
     RandomSource dice = RandomSource.create(seed);
@@ -90,7 +92,15 @@ public record Look(int dead, Night night, float fog)
     Night night = day % 2 == 0 ? Night.COLD_MOON : Night.DEAD_CLEAR;
     if (shroud) night = Night.SHROUD;
     if (dead >= FakePeople.REGULARS) night = Night.RED_MOON;
-    return new Look(dead, night, fog ? 1 : 0);
+    return new Look(dead, night, fog ? late(world) : 0);
+  }
+
+  /** Thick fog rolls in with the evening and leaves with the sun */
+  private static float late(ServerLevel world) {
+    float height = Mth.cos(world.getSunAngle(1));
+    float part = Mth.clamp((0.35F - height) / 0.4F, 0, 1);
+    // In steps, or everyone would hear about it every second
+    return Math.round(Mth.smoothstep(part) * 20) / 20F;
   }
 
   @Override

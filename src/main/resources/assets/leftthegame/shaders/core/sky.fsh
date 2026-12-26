@@ -194,7 +194,8 @@ void main() {
   // From a mountain you can look below the horizon, and there are no clouds down there
   vec4 cloud = mix(vec4(0.0, 0.0, 0.0, 1.0), clouds(dir), smoothstep(-0.012, 0.004, dir.y));
   col = mix(col * cloud.a, orb * peeks(cloud.a), disc) + cloud.rgb;
-  col += flash(dir, cloud.a) * (1.0 - him * Hidden.y);
+  col += dusty(dir) + flash(dir, cloud.a) * (1.0 - him * Hidden.y);
   col += vec3(0.62, 0.74, 1.0) * Bolt * (0.05 + 0.3 * (1.0 - cloud.a));
-  fragColor = vec4(enc(col), 1.0);
+  // The fog needs to know where clouds are, so they can throw shadows into it
+  fragColor = vec4(enc(col), cloud.a);
 }

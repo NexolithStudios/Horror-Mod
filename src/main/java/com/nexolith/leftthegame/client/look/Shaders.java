@@ -31,6 +31,8 @@ public final class Shaders {
     "light",
     "haze",
     "merge",
+    "mist",
+    "glow",
     "shrink",
     "grow",
     "finish"

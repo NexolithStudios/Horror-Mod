@@ -26,10 +26,6 @@ public final class Mood {
   private static final float[] SKYLIT = { 1.1F, 0.9F, 0.7F, 0.5F, 0.3F, 0.28F };
   /** From the second death on the clouds close in */
   private static final float[] CLOSED = { 0, 0, 0.1F, 0.16F, 0.22F, 0 };
-  /** How much of what you see gets lost with every block, on foggy nights */
-  private static final float THICK = 0.056F;
-  /** How much of our fog comes with a boss that asks for some */
-  private static final float BOSS = 0.4F;
   /** The moon stops changing its shape, it just stays full */
   private static final float STUCK = 2.5F;
 
@@ -57,10 +53,6 @@ public final class Mood {
   private static float storm;
   /** How wet the ground is. It takes a while to dry */
   private static float wet;
-  /** 1 on the nights when you can't see your own house */
-  private static float fog;
-  /** The same, but for other mods. Some have haunted forests, or bosses that bring their own fog */
-  private static float theirs, asked;
 
   /** Everything of ours stays out of the way unless this says so */
   public static boolean on() {
@@ -75,7 +67,7 @@ public final class Mood {
       // The next world knows nothing about this one
       Look.current = Look.NONE;
       Omen.asked = null;
-      asked = 0;
+      Mist.forget();
     }
     if (!on) return;
     Frame.tick(!before);
@@ -90,14 +82,9 @@ public final class Mood {
     drops += (falling - drops) * (arrived ? 1 : 0.1F);
     wet += (falling - wet) * (arrived ? 1 : 0.008F);
     Waters.tick(arrived);
+    Mist.tick(arrived);
 
     float height = Mth.cos(MC.level.getSunAngle(1));
-    // Rolls in with the evening and leaves with the sun
-    float thick = Look.current.fog() * smooth(0.35F, -0.05F, height);
-    fog += (thick - fog) * (arrived ? 1 : 0.003F);
-    boolean boss = MC.gui.getBossOverlay().shouldCreateWorldFog();
-    float wanted = Math.max(asked, boss ? BOSS : 0);
-    theirs = arrived ? 0 : theirs + (wanted - theirs) * 0.02F;
     float day = smooth(0.15F, 0.45F, height);
     night = smooth(-0.08F, -0.28F, height);
     Map<String, float[]> tonight = Looks.get(Look.current.night().file);
@@ -110,21 +97,10 @@ public final class Mood {
       day
     );
     Gloom.tick(at(DARK, dead));
-    boolean clear = night == 1 && rain == 0 && fog() < 0.2F && dead > 0.5F;
+    boolean clear =
+      night == 1 && rain == 0 && Mist.thick() < 0.2F && dead > 0.5F;
     Omens.tick(clear, dead);
     aim(1);
-  }
-
-  private static float fog() {
-    return Math.max(fog, theirs);
-  }
-
-  /** Another mod wants everything to disappear between these two distances */
-  static void ask(float near, float far) {
-    float dense = 2 / (Math.max(near, 0) + Math.max(far, 1));
-    // Fog that starts to hide things where your view ends anyway doesn't count
-    float usual = Math.min(2 / MC.gameRenderer.getRenderDistance(), THICK / 2);
-    asked = Mth.clamp((dense - usual) / (THICK - usual), 0, 1);
   }
 
   /** In a desert or up in the snow the ground stays dry */
@@ -198,17 +174,9 @@ public final class Mood {
     put("Rain", drops);
     put("Wet", wet);
     put("Dye", Waters.here());
-    float mist = fog();
-    put("Fog", mist);
-    float dense = Mth.lerp(mist, NOW.get("Density")[0], THICK);
-    put("Density", (dense * Config.FOG.get()) / 100F);
-    // Thick fog is all you see, so it has to get darker with every death too
-    float dim = 1 - 0.6F * mist * night * dark;
-    put("FogNear", NOW, wither);
-    put("FogFar", NOW, dim * wither);
-    put("FogLight", NOW, dim);
     Gloom.shade(night, at(SKYLIT, dead));
     Gloom.close(partial);
+    Mist.aim(partial, dead, full, wither);
     Omens.aim(partial);
   }
 

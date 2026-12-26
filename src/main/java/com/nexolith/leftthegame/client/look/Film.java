@@ -71,6 +71,7 @@ public final class Film {
     RenderTarget done = Canvas.get("done", main.width, main.height);
     Shaders.draw("finish", done, shader -> {
       shader.setSampler("GlowSampler", glow);
+      shader.setSampler("MistSampler", Light.misty(main));
       shader.safeGetUniform("Grain").set(Config.GRAIN.get() / 100F);
     });
     giveBack();

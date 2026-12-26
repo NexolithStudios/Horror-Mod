@@ -2,7 +2,6 @@ package com.nexolith.leftthegame.client.held;
 
 import com.nexolith.leftthegame.Config;
 import com.nexolith.leftthegame.client.look.Frame;
-import com.nexolith.leftthegame.client.look.Lamps;
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -94,7 +93,14 @@ public final class Glow {
   }
 
   /** A light someone carries around. The id stays the same as long as it's in that hand */
-  public record Carried(String id, Vec3 at, int level, boolean soul) {}
+  public record Carried(
+    String id,
+    String name,
+    /** Next to a wall this one is inside of it */
+    Vec3 hand,
+    Vec3 at,
+    int level
+  ) {}
 
   /** Where every flame in a hand is, closest first */
   public static List<Carried> flames(Vec3 camera) {
@@ -106,22 +112,20 @@ public final class Glow {
         ItemStack stack = stacks.get(i);
         int glow = of(entity, stack);
         if (glow < 10) continue;
-        String name = stack.getDescriptionId();
-        boolean soul = name.contains("soul");
-        if (!soul && Lamps.COLD.matcher(name).find()) continue;
-        Vec3 at =
+        Vec3 hand =
           entity instanceof LivingEntity holder
             ? Held.at(holder, stack, i == 0 ? 1 : -1)
             : entity.getEyePosition(Frame.partial(entity));
         String id = "held " + entity.getId() + " " + i;
-        flames.add(new Carried(id, free(entity, at), glow, soul));
+        String name = stack.getDescriptionId();
+        flames.add(new Carried(id, name, hand, free(entity, hand), glow));
       }
     }
     flames.sort(Comparator.comparingDouble(f -> f.at.distanceToSqr(camera)));
     return flames;
   }
 
-  /** Next to a wall your hand is inside of it, and from in there a torch can't light anything */
+  /** From inside a wall a torch can't light anything */
   private static Vec3 free(Entity holder, Vec3 at) {
     Vec3 eye = holder.getEyePosition(Frame.partial(holder));
     var way = new ClipContext(

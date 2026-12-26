@@ -27,7 +27,6 @@ uniform float Beat;
 uniform float Wither;
 uniform float Hides;
 uniform vec3 Dye;
-uniform vec3 Shut;
 
 in vec2 texCoord;
 out vec4 fragColor;

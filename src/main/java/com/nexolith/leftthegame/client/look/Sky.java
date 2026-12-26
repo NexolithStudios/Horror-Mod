@@ -186,7 +186,7 @@ public final class Sky {
     if (event.getType() == FogType.NONE) {
       boolean theirs = event.isCanceled();
       float far = theirs ? event.getFarPlaneDistance() : Float.MAX_VALUE;
-      Mood.ask(event.getNearPlaneDistance(), far);
+      Mist.ask(event.getNearPlaneDistance(), far);
     }
     event.setNearPlaneDistance(90000);
     event.setFarPlaneDistance(100000);

@@ -163,7 +163,9 @@ public final class Lamps {
     Vec3 eye = MC.player.getEyePosition(Frame.partial(MC.player));
     for (Glow.Carried held : Glow.flames(camera)) {
       if (all.size() == MOST_HELD) break;
-      Color color = held.soul() ? Color.HELD_SOUL : Color.HELD;
+      boolean soul = held.name().contains("soul");
+      if (!soul && COLD.matcher(held.name()).find()) continue;
+      Color color = soul ? Color.HELD_SOUL : Color.HELD;
       float strength = (held.level() / 15F) * 0.9F;
       // Your own arm would only get in the way
       float close = held.at().closerThan(eye, 1.6) ? 0.12F : 0.4F;

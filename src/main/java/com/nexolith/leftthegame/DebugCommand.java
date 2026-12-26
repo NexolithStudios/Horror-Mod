@@ -71,7 +71,10 @@ public final class DebugCommand {
     return tell(context, memory.ready.size() + " more ready to join");
   }
 
-  /** /ltg look 3 shroud 100. Without anything behind it the real one comes back */
+  /**
+   * /ltg look 3 shroud 100, or how bad it is and how foggy, both in percent: /ltg look 60 100.
+   * Just /ltg look goes back to the real one
+   */
   private static ArgumentBuilder<CommandSourceStack, ?> look() {
     var dead = Commands.argument(
       "dead",
@@ -80,23 +83,33 @@ public final class DebugCommand {
     for (Look.Night night : Look.Night.values()) {
       dead.then(
         Commands.literal(night.file).then(
-          Commands.argument("fog", PERCENT).executes(c -> look(c, night))
+          Commands.argument("fog", PERCENT).executes(c -> {
+            return look(c, IntegerArgumentType.getInteger(c, "dead"), night);
+          })
         )
       );
     }
+    var strength = Commands.argument("strength", PERCENT).then(
+      Commands.argument("fog", PERCENT).executes(c -> {
+        int much = IntegerArgumentType.getInteger(c, "strength");
+        int gone = Math.round((much * FakePeople.REGULARS) / 100F);
+        return look(c, gone, Look.Night.COLD_MOON);
+      })
+    );
     return Commands.literal("look")
       .executes(c -> {
         Look.forced = null;
         return tell(c, "Back to normal");
       })
-      .then(dead);
+      .then(dead)
+      .then(strength);
   }
 
   private static int look(
     CommandContext<CommandSourceStack> context,
+    int dead,
     Look.Night night
   ) {
-    int dead = IntegerArgumentType.getInteger(context, "dead");
     int fog = IntegerArgumentType.getInteger(context, "fog");
     Look.forced = new Look(dead, night, fog / 100F);
     return tell(context, dead + " dead, " + night.file + ", fog " + fog + "%");

@@ -39,6 +39,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
@@ -60,6 +61,8 @@ public final class Light {
   /** How everything gets drawn on whoever burns, and on whoever shines without burning */
   private static final Map<RenderType, RenderType> BURNING = new HashMap<>();
   private static final Map<RenderType, RenderType> SHINING = new HashMap<>();
+  /** Everything about this frame that the mist still has to know after the rain */
+  private static Consumer<ShaderInstance> known;
 
   public static void onTick(ClientTickEvent.Post event) {
     if (!Mood.on()) {
@@ -115,6 +118,7 @@ public final class Light {
     if (stage == Stage.AFTER_TRANSLUCENT_BLOCKS) keep(main);
     if (stage == Stage.AFTER_TRIPWIRE_BLOCKS) putBack(main);
     if (stage == Stage.AFTER_PARTICLES) shine(main);
+    if (stage == Stage.AFTER_LEVEL) mist(main);
   }
 
   /** Distant Horizons writes over the last number everywhere, right before strings get drawn */
@@ -352,6 +356,58 @@ public final class Light {
     return solid;
   }
 
+  /** Comes last, because fog also hides the rain */
+  private static void mist(RenderTarget main) {
+    if (known == null) return;
+    Levels.show();
+    RenderTarget small = part("small", main, 4);
+    if (Mood.get("Fog")[0] > 0) glow(main, small, part("soft", main, 4));
+    RenderTarget lit = misty(main);
+    mist(lit, small, 0);
+    known = null;
+    Canvas.copy(lit, main, false);
+    main.bindWrite(true);
+  }
+
+  /** Whatever glows in thick fog, small and blurred in one direction after the other */
+  private static void glow(
+    RenderTarget main,
+    RenderTarget small,
+    RenderTarget soft
+  ) {
+    mist(small, soft, 1);
+    blur(small, soft, 6F / main.width, 0);
+    blur(soft, small, 0, 6F / main.height);
+  }
+
+  private static void mist(RenderTarget to, RenderTarget glow, float glowing) {
+    Shaders.draw(
+      "mist",
+      to,
+      known.andThen(shader -> {
+        shader.setSampler("GlowSampler", glow);
+        shader.safeGetUniform("Glowing").set(glowing);
+      })
+    );
+  }
+
+  private static void blur(
+    RenderTarget from,
+    RenderTarget to,
+    float x,
+    float y
+  ) {
+    Shaders.draw("glow", to, shader -> {
+      shader.setSampler("SceneSampler", from);
+      shader.safeGetUniform("Step").set(x, y);
+    });
+  }
+
+  /** Its last number says how much of the old fog is there */
+  static RenderTarget misty(RenderTarget main) {
+    return Canvas.get("lit", main.width, main.height);
+  }
+
   private static void shine(RenderTarget main) {
     Land.update();
     Creatures.look();
@@ -397,7 +453,7 @@ public final class Light {
       })
     );
     flames = false;
-    Shaders.draw("haze", haze, all);
+    if (under() > 0) Shaders.draw("haze", haze, all);
     Shaders.draw(
       "merge",
       done,
@@ -409,6 +465,13 @@ public final class Light {
         Sky.fill(shader);
       })
     );
+    Matrix4f[] foggy = FogLamps.pack(Frame.camera);
+    known = all.andThen(shader -> {
+      shader.setSampler("SkySampler", sky);
+      shader.setSampler("BeyondSampler", land);
+      shader.safeGetUniform("FogLampsA").set(foggy[0]);
+      shader.safeGetUniform("FogLampsB").set(foggy[1]);
+    });
     Canvas.copy(done, main, false);
     main.bindWrite(true);
     // Rain comes after all this, and whoever is blind shouldn't see it either

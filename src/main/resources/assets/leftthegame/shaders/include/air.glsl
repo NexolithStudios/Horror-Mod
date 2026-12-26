@@ -21,10 +21,14 @@ vec3 cooler(vec3 light) {
 
 float halo(float c) { return hg(c, 0.82) * 0.16 + hg(c, 0.45) * 0.28; }
 
+// The sky low down, where it meets the land
+vec3 rim(vec3 dir) {
+  return mix(Away, Horizon * 1.45, mix(toward(dir, Sun), toward(dir, Moon), Night));
+}
+
 // Sky without stars, sun, moon or clouds. Brightest low down, so whatever stands there is a silhouette
 vec3 backdrop(vec3 dir) {
-  vec3 low = mix(Away, Horizon * 1.45, mix(toward(dir, Sun), toward(dir, Moon), Night));
-  vec3 col = mix(Zenith, low, exp(-max(dir.y, 0.0) * 5.5));
+  vec3 col = mix(Zenith, rim(dir), exp(-max(dir.y, 0.0) * 5.5));
   col *= mix(0.45, 1.0, smoothstep(-0.25, 0.0, dir.y));
   return col + SunGlow * halo(dot(dir, Sun)) + MoonGlow * halo(dot(dir, Moon));
 }
