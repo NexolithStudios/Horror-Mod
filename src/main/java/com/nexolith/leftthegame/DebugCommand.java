@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.nexolith.leftthegame.fake.FakePeople;
 import com.nexolith.leftthegame.fake.FakePerson;
+import com.nexolith.leftthegame.fake.Schedule;
 import com.nexolith.leftthegame.memory.WorldMemory;
 import java.util.List;
 import java.util.Locale;
@@ -17,7 +18,7 @@ import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** For testing: /ltg join, die, leave, who, look, omen, reset */
+/** For testing: /ltg join, die, leave, pause, who, look, omen, reset */
 public final class DebugCommand {
 
   private static final IntegerArgumentType PERCENT =
@@ -32,6 +33,7 @@ public final class DebugCommand {
         .then(
           Commands.literal("leave").executes(c -> pick(c, FakePeople::leave))
         )
+        .then(Commands.literal("pause").executes(DebugCommand::pause))
         .then(Commands.literal("who").executes(DebugCommand::who))
         .then(look())
         .then(omen())
@@ -62,11 +64,25 @@ public final class DebugCommand {
     return 1;
   }
 
+  private static int pause(CommandContext<CommandSourceStack> context) {
+    Schedule.paused = !Schedule.paused;
+    return tell(
+      context,
+      Schedule.paused ? "Nobody comes or goes now" : "Back to normal"
+    );
+  }
+
   private static int who(CommandContext<CommandSourceStack> context) {
     WorldMemory memory = WorldMemory.get(context.getSource().getServer());
     for (FakePerson person : memory.people) {
-      String state = person.dead ? "dead" : person.online ? "online" : "away";
-      tell(context, person.name() + " is " + state);
+      String state = person.dead ? "dead" : "away";
+      if (person.body != null) {
+        state =
+          person.body.mind.doing().toLowerCase(Locale.ROOT) +
+          " at " +
+          person.body.blockPosition().toShortString();
+      }
+      tell(context, person.name() + ": " + state);
     }
     return tell(context, memory.ready.size() + " more ready to join");
   }

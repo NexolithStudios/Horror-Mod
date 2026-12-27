@@ -1,0 +1,155 @@
+{
+  "first_join": [
+    "yo",
+    "heyy",
+    "yoo new world",
+    "omg hi",
+    "finally",
+    "ok im here",
+    "wait you started without me",
+    "how long have you been on",
+    "where are you",
+    "hii"
+  ],
+  "first_join_dusk": [
+    "why is it getting dark already",
+    "of course i join when its night"
+  ],
+  "join": [
+    "im back",
+    "back",
+    "yo",
+    "hey",
+    "hii",
+    "sup",
+    "ok back",
+    "what did i miss",
+    "hows it going"
+  ],
+  "welcome": [
+    "wb",
+    "wb",
+    "hey",
+    "yo",
+    "there you are",
+    "welcome back",
+    "oh hi",
+    "hii"
+  ],
+  "leave": [
+    "gtg",
+    "ok gtg",
+    "gotta go",
+    "brb food",
+    "ill be back later",
+    "cya",
+    "ok bye",
+    "my mom is calling",
+    "need to go for a bit"
+  ],
+  "died": [
+    "bruh",
+    "NOOO",
+    "wow ok",
+    "lol",
+    "im so bad at this",
+    "nobody saw that",
+    "are you serious"
+  ],
+  "died_things": [
+    "my stuff",
+    "nooo my stuff",
+    "all my stuff is there",
+    "brb getting my stuff",
+    "dont touch my stuff"
+  ],
+  "died_creeper": [
+    "CREEPER",
+    "i hate creepers",
+    "it didnt even hiss",
+    "omg that scared me",
+    "stupid creeper"
+  ],
+  "close": [
+    "omg that was close",
+    "ok that was close",
+    "WHAT WAS THAT",
+    "something just blew up",
+    "my ears",
+    "wth"
+  ],
+  "died_fall": [
+    "i fell lol",
+    "ok that was high",
+    "forgot to look down",
+    "my legs",
+    "oops"
+  ],
+  "died_night": [
+    "i hate nights",
+    "theres so many of them",
+    "why is it so dark",
+    "ok im not going outside again",
+    "they came out of nowhere"
+  ],
+  "found": [
+    "got my stuff back",
+    "ok got everything",
+    "phew its still there"
+  ],
+  "gone": [
+    "its all gone",
+    "rip my stuff",
+    "ok starting over",
+    "where is my stuff"
+  ],
+  "iron": [
+    "found iron",
+    "iron finally",
+    "got some iron"
+  ],
+  "diamond": [
+    "DIAMONDS",
+    "omg diamonds",
+    "no way i got diamonds"
+  ],
+  "bed": [
+    "sleep?",
+    "can we sleep",
+    "bed?",
+    "im going to bed"
+  ],
+  "bed_dusk": [
+    "its getting dark"
+  ],
+  "hide": [
+    "im in a hole lol",
+    "staying in my hole till morning",
+    "not going out there",
+    "is it day yet"
+  ],
+  "killed": [
+    "seriously",
+    "why did you do that",
+    "not funny",
+    "wow",
+    "give me my stuff back",
+    "dude",
+    "ok that was mean"
+  ],
+  "hit": [
+    "ow",
+    "hey",
+    "stop",
+    "what was that for",
+    "dude",
+    "rude"
+  ],
+  "hit_again": [
+    "stop it",
+    "STOP",
+    "ok thats it",
+    "im serious",
+    "why are you doing this"
+  ]
+}

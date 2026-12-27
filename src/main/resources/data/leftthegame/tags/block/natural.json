@@ -1,0 +1,29 @@
+{
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:terracotta",
+    "#minecraft:snow",
+    "#minecraft:leaves",
+    "#c:ores",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:packed_ice",
+    "minecraft:cobweb",
+    "minecraft:sweet_berry_bush",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone",
+    "minecraft:smooth_basalt",
+    "minecraft:end_stone",
+    "minecraft:mushroom_stem",
+    "minecraft:brown_mushroom_block",
+    "minecraft:red_mushroom_block",
+    "minecraft:raw_iron_block",
+    "minecraft:raw_copper_block"
+  ]
+}

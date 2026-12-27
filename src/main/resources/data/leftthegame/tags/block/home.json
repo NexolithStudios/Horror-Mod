@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:beds",
+    "#minecraft:doors",
+    "#c:chests",
+    "#c:barrels",
+    "#c:glass_blocks",
+    "#c:glass_panes",
+    "#c:player_workstations/crafting_tables",
+    "#c:player_workstations/furnaces"
+  ]
+}

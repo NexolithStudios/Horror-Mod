@@ -2,8 +2,15 @@
   "required": true,
   "package": "com.nexolith.leftthegame.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ChunkMapMixin",
+    "PlayerListMixin",
+    "ServerLevelMixin",
+    "SleepStatusMixin"
+  ],
   "client": [
     "BlockLightEngineMixin",
+    "ChatListenerMixin",
     "ClientChunkCacheMixin",
     "ClientLevelMixin",
     "DripParticleMixin",

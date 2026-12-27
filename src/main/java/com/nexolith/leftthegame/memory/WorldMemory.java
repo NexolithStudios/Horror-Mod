@@ -23,6 +23,15 @@ public final class WorldMemory extends SavedData {
   public final List<FakePerson> people = new ArrayList<>();
   /** Looked up already, waiting for their first join */
   public final List<FakePerson> ready = new ArrayList<>();
+  /** Ticks with someone real in the world, and the day time at the start */
+  public int played;
+  public long began;
+  /** Day time when the first friend showed up, and ticks played by then */
+  public long firstJoin;
+  public int firstPlayed;
+  /** Ticks until someone may join again, not saved */
+  public int quiet;
+  public int strangers;
 
   public static WorldMemory get(MinecraftServer server) {
     return server
@@ -38,6 +47,10 @@ public final class WorldMemory extends SavedData {
     WorldMemory memory = new WorldMemory();
     memory.people.addAll(read(tag.get("people")));
     memory.ready.addAll(read(tag.get("ready")));
+    memory.played = tag.getInt("played");
+    memory.began = tag.getLong("began");
+    memory.firstJoin = tag.getLong("first_join");
+    memory.firstPlayed = tag.getInt("first_played");
     return memory;
   }
 
@@ -45,6 +58,10 @@ public final class WorldMemory extends SavedData {
   public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
     tag.put("people", write(people));
     tag.put("ready", write(ready));
+    tag.putInt("played", played);
+    tag.putLong("began", began);
+    tag.putLong("first_join", firstJoin);
+    tag.putInt("first_played", firstPlayed);
     return tag;
   }
 

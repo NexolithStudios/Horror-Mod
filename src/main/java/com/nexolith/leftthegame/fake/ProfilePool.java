@@ -12,8 +12,8 @@ import net.minecraft.server.MinecraftServer;
 final class ProfilePool {
 
   private static final int WANTED = 6;
-  private static CompletableFuture<List<FakePerson>> lookup =
-    CompletableFuture.completedFuture(List.of());
+  private static CompletableFuture<?> lookup =
+    CompletableFuture.completedFuture(null);
 
   /** Tries 10 names every 30 seconds until enough people are ready */
   static void tick(MinecraftServer server) {
@@ -25,18 +25,30 @@ final class ProfilePool {
     lookup = CompletableFuture.supplyAsync(
       () -> ProfileFinder.find(server, names),
       Util.ioPool()
-    );
-    lookup.thenAcceptAsync(people -> {
+    ).thenAcceptAsync(people -> {
       memory.ready.addAll(people);
       memory.setDirty();
     }, server);
   }
 
-  /** Someone real if we have one, otherwise a made-up name and a default skin */
+  /** Someone real if we have one, or a made-up name with a default skin */
   static FakePerson take(MinecraftServer server) {
-    List<FakePerson> ready = WorldMemory.get(server).ready;
-    if (!ready.isEmpty()) return ready.removeFirst();
-    String name = NameMaker.make(server, 1).getFirst();
+    WorldMemory memory = WorldMemory.get(server);
+    memory.ready.removeIf(person -> taken(server, person.name()));
+    if (!memory.ready.isEmpty()) return memory.ready.removeFirst();
+    String name = NameMaker.make(server, 20)
+      .stream()
+      .filter(made -> !taken(server, made))
+      .findFirst()
+      .orElseThrow();
     return new FakePerson(new GameProfile(UUID.randomUUID(), name));
+  }
+
+  /** Two people with one name would only confuse everybody */
+  private static boolean taken(MinecraftServer server, String name) {
+    for (FakePerson person : WorldMemory.get(server).people) {
+      if (person.name().equalsIgnoreCase(name)) return true;
+    }
+    return FakePeople.taken(server, name);
   }
 }
