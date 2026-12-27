@@ -1,11 +1,13 @@
 package com.nexolith.leftthegame;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.nexolith.leftthegame.fake.FakePeople;
 import com.nexolith.leftthegame.fake.FakePerson;
 import com.nexolith.leftthegame.memory.WorldMemory;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.BiConsumer;
 import net.minecraft.Util;
 import net.minecraft.commands.CommandSourceStack;
@@ -15,7 +17,7 @@ import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** For testing: /ltg join, die, leave, who, look, reset */
+/** For testing: /ltg join, die, leave, who, look, omen, reset */
 public final class DebugCommand {
 
   private static final IntegerArgumentType PERCENT =
@@ -31,13 +33,8 @@ public final class DebugCommand {
           Commands.literal("leave").executes(c -> pick(c, FakePeople::leave))
         )
         .then(Commands.literal("who").executes(DebugCommand::who))
-        .then(
-          Commands.literal("look").then(
-            Commands.argument("strength", PERCENT).then(
-              Commands.argument("fog", PERCENT).executes(DebugCommand::look)
-            )
-          )
-        )
+        .then(look())
+        .then(omen())
         .then(Commands.literal("reset").executes(DebugCommand::reset))
     );
   }
@@ -74,15 +71,67 @@ public final class DebugCommand {
     return tell(context, memory.ready.size() + " more ready to join");
   }
 
-  /** Until the next death or login puts it back */
-  private static int look(CommandContext<CommandSourceStack> context) {
-    int strength = IntegerArgumentType.getInteger(context, "strength");
+  /**
+   * /ltg look 3 shroud 100, or how bad it is and how foggy, both in percent: /ltg look 60 100.
+   * Just /ltg look goes back to the real one
+   */
+  private static ArgumentBuilder<CommandSourceStack, ?> look() {
+    var dead = Commands.argument(
+      "dead",
+      IntegerArgumentType.integer(0, FakePeople.REGULARS)
+    );
+    for (Look.Night night : Look.Night.values()) {
+      dead.then(
+        Commands.literal(night.file).then(
+          Commands.argument("fog", PERCENT).executes(c -> {
+            return look(c, IntegerArgumentType.getInteger(c, "dead"), night);
+          })
+        )
+      );
+    }
+    var strength = Commands.argument("strength", PERCENT).then(
+      Commands.argument("fog", PERCENT).executes(c -> {
+        int much = IntegerArgumentType.getInteger(c, "strength");
+        int gone = Math.round((much * FakePeople.REGULARS) / 100F);
+        return look(c, gone, Look.Night.COLD_MOON);
+      })
+    );
+    return Commands.literal("look")
+      .executes(c -> {
+        Look.forced = null;
+        return tell(c, "Back to normal");
+      })
+      .then(dead)
+      .then(strength);
+  }
+
+  private static int look(
+    CommandContext<CommandSourceStack> context,
+    int dead,
+    Look.Night night
+  ) {
     int fog = IntegerArgumentType.getInteger(context, "fog");
-    PacketDistributor.sendToAllPlayers(new Look(strength / 100F, fog / 100F));
-    return tell(context, "Look " + strength + "%, fog " + fog + "%");
+    Look.forced = new Look(dead, night, fog / 100F);
+    return tell(context, dead + " dead, " + night.file + ", fog " + fog + "%");
+  }
+
+  /** /ltg omen hole, lightning or him */
+  private static ArgumentBuilder<CommandSourceStack, ?> omen() {
+    var omen = Commands.literal("omen");
+    for (Omen.Kind kind : Omen.Kind.values()) {
+      String name = kind.name().toLowerCase(Locale.ROOT);
+      omen.then(
+        Commands.literal(name).executes(c -> {
+          PacketDistributor.sendToAllPlayers(new Omen(kind));
+          return tell(c, "Comes once the night is clear and someone's dead");
+        })
+      );
+    }
+    return omen;
   }
 
   private static int reset(CommandContext<CommandSourceStack> context) {
+    Look.forced = null;
     FakePeople.reset(context.getSource().getServer());
     return tell(context, "Forgot everyone");
   }

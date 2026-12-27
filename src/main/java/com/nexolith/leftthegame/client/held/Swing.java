@@ -1,5 +1,6 @@
 package com.nexolith.leftthegame.client.held;
 
+import com.nexolith.leftthegame.client.look.Frame;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -30,12 +31,12 @@ public final class Swing {
   }
 
   /** Which way it hangs right now */
-  static Vec3 down(LivingEntity holder, float partial) {
+  static Vec3 down(LivingEntity holder) {
     Swing swing = ALL.get(holder.getId());
     Vec3 down = new Vec3(0, -1, 0);
     return swing == null
       ? down
-      : down.add(swing.last.lerp(swing.tilt, partial));
+      : down.add(swing.last.lerp(swing.tilt, Frame.partial(holder)));
   }
 
   /** Which way a flame points: up, but blown back when you run */

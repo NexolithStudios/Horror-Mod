@@ -4,8 +4,26 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "BlockLightEngineMixin",
+    "ClientChunkCacheMixin",
+    "ClientLevelMixin",
+    "DripParticleMixin",
+    "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "ExperienceOrbRendererMixin",
+    "GameRendererMixin",
     "HumanoidModelMixin",
-    "ItemInHandLayerMixin"
+    "ItemInHandLayerMixin",
+    "LevelRendererMixin",
+    "LightTextureMixin",
+    "MapRendererMixin",
+    "MinecraftMixin",
+    "MovingBlockMixin",
+    "RenderBuffersMixin",
+    "RenderTargetAccessor",
+    "RenderTargetMixin",
+    "RenderTypeMixin",
+    "UnderwaterProviderMixin",
+    "WaterDropParticleMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
