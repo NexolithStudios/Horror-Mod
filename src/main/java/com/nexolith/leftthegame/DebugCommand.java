@@ -14,6 +14,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -35,6 +36,13 @@ public final class DebugCommand {
         .then(Commands.literal("who").executes(DebugCommand::who))
         .then(look())
         .then(omen())
+        .then(
+          Commands.literal("collector").executes(c -> {
+            ServerPlayer player = c.getSource().getPlayerOrException();
+            WorldMemory.get(player.server).visits.start(player);
+            return tell(c, "He's coming");
+          })
+        )
         .then(Commands.literal("reset").executes(DebugCommand::reset))
     );
   }

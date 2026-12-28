@@ -35,9 +35,11 @@ import org.lwjgl.opengl.GL13;
 public final class Creatures implements MultiBufferSource {
 
   /** In blocks. Dropped items and other small things stop throwing shadows a lot earlier */
-  private static final int REACH = 110, SMALL_REACH = 24;
+  private static final int REACH = 110,
+    SMALL_REACH = 24;
   /** Closest first. Somebody might have a farm with hundreds of cows */
-  private static final int MOST = 64, MOST_LOW = 20;
+  private static final int MOST = 64,
+    MOST_LOW = 20;
 
   private static final Minecraft MC = Minecraft.getInstance();
   /** You're separate, because the torch in your own hand shouldn't throw your shadow */
@@ -117,8 +119,10 @@ public final class Creatures implements MultiBufferSource {
       PoseStack pose = new PoseStack();
       pose.translate(spot.x, spot.y, spot.z);
       int light = LightTexture.FULL_BRIGHT;
-      Buffers.during(into, type -> type, buffers ->
-        renderer.render(entity, turn, partial, pose, buffers, light)
+      Buffers.during(
+        into,
+        type -> type,
+        buffers -> renderer.render(entity, turn, partial, pose, buffers, light)
       );
     } catch (RuntimeException | LinkageError error) {
       BROKEN.add(entity.getType());

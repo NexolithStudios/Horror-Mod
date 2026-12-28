@@ -41,7 +41,8 @@ public final class Land {
   private static final int NEAR = 4;
   static final int FAR = 9;
   /** How many other threads may build at once, and how many finished ones a frame can take */
-  private static final int BUSY = 10, PER_FRAME = 8;
+  private static final int BUSY = 10,
+    PER_FRAME = 8;
   /** Walls keep their old light until the game has redrawn them, so ours may only drop this far at once */
   private static final int DROP = 2;
   /** In milliseconds. After looking at them for that long they surely have been redrawn */

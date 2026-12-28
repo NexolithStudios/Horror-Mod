@@ -51,7 +51,8 @@ final class Others {
   static int land() {
     if (!HORIZONS) return 0;
     try {
-      Object graphics = graphics(), proxy = delayed("renderProxy");
+      Object graphics = graphics(),
+        proxy = delayed("renderProxy");
       if (graphics == null || proxy == null) return 0;
       Object on = ask(graphics, GRAPHICS, "renderingEnabled");
       on = ask(on, "config.IDhApiConfigValue", "getValue");
@@ -72,13 +73,19 @@ final class Others {
   }
 
   /** These stay empty until it has loaded */
-  private static Object delayed(String name)
-    throws ReflectiveOperationException {
-    return Class.forName(API + "DhApi$Delayed").getField(name).get(null);
+  private static Object delayed(
+    String name
+  ) throws ReflectiveOperationException {
+    return Class.forName(API + "DhApi$Delayed")
+      .getField(name)
+      .get(null);
   }
 
-  private static Object ask(Object from, String type, String name)
-    throws ReflectiveOperationException {
+  private static Object ask(
+    Object from,
+    String type,
+    String name
+  ) throws ReflectiveOperationException {
     return part(type).getMethod(name).invoke(from);
   }
 

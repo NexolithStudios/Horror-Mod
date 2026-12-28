@@ -72,8 +72,7 @@ public final class Mood {
     if (!on) return;
     Frame.tick(!before);
     // Slow enough that nobody sees it change, unless they just got here or only heard of it now
-    boolean arrived =
-      !before || MC.player.tickCount < 40 || known == Look.NONE;
+    boolean arrived = !before || MC.player.tickCount < 40 || known == Look.NONE;
     known = Look.current;
     dead += (Look.current.dead() - dead) * (arrived ? 1 : 0.01F);
     rain = MC.level.getRainLevel(1);
@@ -158,9 +157,7 @@ public final class Mood {
     boolean late = SUN.y > -0.1F;
     float above = late
       ? smooth(-0.1F, -0.01F, SUN.y)
-      : smooth(0.06F, 0.15F, MOON.y) *
-        moonlight *
-        Mth.lerp(dark, 1.15F, 0.6F);
+      : smooth(0.06F, 0.15F, MOON.y) * moonlight * Mth.lerp(dark, 1.15F, 0.6F);
     put("CloudDir", late ? SUN : MOON);
     above *= wither * (1 - 0.7F * rain);
     put("CloudLight", late ? sunny : moony, above);
@@ -182,7 +179,9 @@ public final class Mood {
 
   /** Their paths lean over, so they never stand right above you and shadows stay long */
   private static void circle(Vector3f at, float angle, float lean) {
-    at.set(0, 1, 0).rotateZ(angle).rotateX(lean * Mth.DEG_TO_RAD);
+    at.set(0, 1, 0)
+      .rotateZ(angle)
+      .rotateX(lean * Mth.DEG_TO_RAD);
   }
 
   private static void disc(

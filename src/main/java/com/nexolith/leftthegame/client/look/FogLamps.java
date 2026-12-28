@@ -1,5 +1,6 @@
 package com.nexolith.leftthegame.client.look;
 
+import com.nexolith.leftthegame.client.collector.Presence;
 import com.nexolith.leftthegame.client.held.Glow;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -79,6 +80,7 @@ final class FogLamps {
   static Matrix4f[] pack(Vec3 camera) {
     Matrix4f[] packed = { new Matrix4f().zero(), new Matrix4f().zero() };
     int i = 0;
+    for (Vector4f red : Presence.glow(camera)) packed[0].setColumn(i++, red);
     for (Glow.Carried held : Glow.flames(camera)) {
       if (i == 3) break;
       if (COLD.matcher(held.name()).find()) continue;

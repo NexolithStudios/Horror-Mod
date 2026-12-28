@@ -20,7 +20,8 @@ final class Omens {
   /** How big he looks, as a slope from you to the top of his head */
   private static final float TALL = 0.5F;
   /** In degrees. Closer than the first one you've seen him, past the second one you can't */
-  private static final int SEEN = 30, AWAY = 82;
+  private static final int SEEN = 30,
+    AWAY = 82;
   /** Ticks between two pulses of the same lightning, so it's never more than three in a second */
   private static final int PAUSE = 7;
 
@@ -31,7 +32,8 @@ final class Omens {
   private static float giant, storm;
   /** He's hiding the stars, or he's standing in the lightning */
   private static boolean there, lit;
-  private static int untilHole = 3000, untilStorm = 1500;
+  private static int untilHole = 3000,
+    untilStorm = 1500;
   /** Ticks you've looked at him, and how long he waits if you never do */
   private static int seen, patience;
   /** What's left of this storm, and of this one lightning */

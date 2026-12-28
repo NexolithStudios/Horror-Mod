@@ -244,16 +244,14 @@ final class Piece implements BlockGetter {
         int i = corner * IQuadTransformer.STRIDE;
         int p = i + IQuadTransformer.POSITION;
         int uv = i + IQuadTransformer.UV0;
-        to
-          .addVertex(
-            x + Float.intBitsToFloat(data[p]),
-            y + Float.intBitsToFloat(data[p + 1]),
-            z + Float.intBitsToFloat(data[p + 2])
-          )
-          .setUv(
-            Float.intBitsToFloat(data[uv]),
-            Float.intBitsToFloat(data[uv + 1])
-          );
+        to.addVertex(
+          x + Float.intBitsToFloat(data[p]),
+          y + Float.intBitsToFloat(data[p + 1]),
+          z + Float.intBitsToFloat(data[p + 2])
+        ).setUv(
+          Float.intBitsToFloat(data[uv]),
+          Float.intBitsToFloat(data[uv + 1])
+        );
       }
     }
   }
@@ -280,9 +278,10 @@ final class Piece implements BlockGetter {
           int v = (axis + 2) % 3;
           p[u] = c[u][around[corner]];
           p[v] = c[v][around[corner + 1]];
-          to
-            .addVertex((float) p[0], (float) p[1], (float) p[2])
-            .setUv(SOLID, SOLID);
+          to.addVertex((float) p[0], (float) p[1], (float) p[2]).setUv(
+            SOLID,
+            SOLID
+          );
         }
       }
     }

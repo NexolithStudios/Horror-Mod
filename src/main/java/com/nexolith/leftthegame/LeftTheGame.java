@@ -1,6 +1,8 @@
 package com.nexolith.leftthegame;
 
 import com.mojang.logging.LogUtils;
+import com.nexolith.leftthegame.entity.ModEntities;
+import com.nexolith.leftthegame.entity.Visits;
 import com.nexolith.leftthegame.fake.FakePeople;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -21,6 +23,10 @@ public final class LeftTheGame {
     NeoForge.EVENT_BUS.addListener(Look::onTick);
     NeoForge.EVENT_BUS.addListener(FakePeople::onTick);
     NeoForge.EVENT_BUS.addListener(FakePeople::onLogin);
+    ModEntities.ALL.register(modBus);
+    modBus.addListener(ModEntities::attributes);
+    NeoForge.EVENT_BUS.addListener(Visits::onTick);
+    NeoForge.EVENT_BUS.addListener(Visits::onSleep);
   }
 
   public static ResourceLocation id(String path) {

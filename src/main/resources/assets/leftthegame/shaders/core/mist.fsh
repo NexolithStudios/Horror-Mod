@@ -181,6 +181,8 @@ void main() {
     vec4 a = FogLampsA[i], b = FogLampsB[i];
     if (a.w > 0.0) golden += a.w * air(a.xyz, dir, dist, 0.012);
     if (b.w > 0.0) golden += b.w * air(b.xyz, dir, dist, 0.012);
+    // Below zero is the Collector, and he's red
+    if (a.w < 0.0) golden -= a.w * air(a.xyz, dir, dist, 0.012) * vec3(1.0, 0.09, 0.25);
   }
   // Blindness and the darkness of a Warden come closer from all sides
   light *= 0.1 * sqrt(Dust) * (1.0 - Shut.z * min(dist / 24.0, 1.0)) * left(dist);

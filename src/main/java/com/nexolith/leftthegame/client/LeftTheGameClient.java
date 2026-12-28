@@ -2,6 +2,8 @@ package com.nexolith.leftthegame.client;
 
 import com.nexolith.leftthegame.Config;
 import com.nexolith.leftthegame.LeftTheGame;
+import com.nexolith.leftthegame.client.collector.CollectorRenderer;
+import com.nexolith.leftthegame.client.collector.Presence;
 import com.nexolith.leftthegame.client.held.Glow;
 import com.nexolith.leftthegame.client.held.Held;
 import com.nexolith.leftthegame.client.held.Swing;
@@ -41,15 +43,13 @@ public final class LeftTheGameClient {
     NeoForge.EVENT_BUS.addListener(Swing::onTick);
     NeoForge.EVENT_BUS.addListener(Held::onHand);
     NeoForge.EVENT_BUS.addListener(Mood::onTick);
-    // Before any other mod, so what they add to the sky ends up on top of ours
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Sky::onStage);
-    // After all other mods, even if one of them already made its own fog
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, Sky::onFog);
     NeoForge.EVENT_BUS.addListener(Sky::onFogColor);
-    // After the sky, because that's where a frame starts
     NeoForge.EVENT_BUS.addListener(Light::onTick);
     NeoForge.EVENT_BUS.addListener(Light::onStage);
-    // Before what other mods add
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Creatures::onDrawn);
+    modBus.addListener(CollectorRenderer::register);
+    NeoForge.EVENT_BUS.addListener(Presence::onTick);
   }
 }

@@ -19,8 +19,11 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** How wrong the world looks. The server decides, so everyone sees the same sky */
-public record Look(int dead, Night night, float fog)
-  implements CustomPacketPayload {
+public record Look(
+  int dead,
+  Night night,
+  float fog
+) implements CustomPacketPayload {
   /** Each one is a file in assets/leftthegame/looks */
   public enum Night {
     COLD_MOON,
@@ -55,8 +58,10 @@ public record Look(int dead, Night night, float fog)
     event
       .registrar("2")
       .playToClient(TYPE, CODEC, (look, context) -> current = look)
-      .playToClient(Omen.TYPE, Omen.CODEC, (omen, context) ->
-        Omen.asked = omen.kind()
+      .playToClient(
+        Omen.TYPE,
+        Omen.CODEC,
+        (omen, context) -> Omen.asked = omen.kind()
       );
   }
 

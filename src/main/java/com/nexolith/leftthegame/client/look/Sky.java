@@ -19,7 +19,8 @@ import org.joml.Vector3f;
 public final class Sky {
 
   /** Clouds get painted onto a dome in 4 by 4 pieces, one at a time, so they cost very little */
-  private static final int ROW = 4, PIECES = ROW * ROW;
+  private static final int ROW = 4,
+    PIECES = ROW * ROW;
   /** Nobody needs more pieces a second than this */
   private static final int RATE = 75;
   /** In blocks. The clouds' shader divides by the same number */

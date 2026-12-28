@@ -1,6 +1,7 @@
 package com.nexolith.leftthegame.memory;
 
 import com.nexolith.leftthegame.LeftTheGame;
+import com.nexolith.leftthegame.entity.Visits;
 import com.nexolith.leftthegame.fake.FakePerson;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,8 @@ public final class WorldMemory extends SavedData {
   public final List<FakePerson> people = new ArrayList<>();
   /** Looked up already, waiting for their first join */
   public final List<FakePerson> ready = new ArrayList<>();
+  /** Not saved, so he never gets stuck halfway through one */
+  public final Visits visits = new Visits();
 
   public static WorldMemory get(MinecraftServer server) {
     return server

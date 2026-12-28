@@ -1,5 +1,6 @@
 package com.nexolith.leftthegame.client.held;
 
+import com.nexolith.leftthegame.client.collector.Presence;
 import com.nexolith.leftthegame.client.look.Frame;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,7 +34,7 @@ public final class Swing {
   /** Which way it hangs right now */
   static Vec3 down(LivingEntity holder) {
     Swing swing = ALL.get(holder.getId());
-    Vec3 down = new Vec3(0, -1, 0);
+    Vec3 down = new Vec3(0, -1, 0).add(Presence.lean().scale(0.3));
     return swing == null
       ? down
       : down.add(swing.last.lerp(swing.tilt, Frame.partial(holder)));
@@ -42,7 +43,7 @@ public final class Swing {
   /** Which way a flame points: up, but blown back when you run */
   static Vec3 up(LivingEntity holder) {
     Swing swing = ALL.get(holder.getId());
-    Vec3 up = new Vec3(0, 1, 0);
+    Vec3 up = new Vec3(0, 1, 0).add(Presence.lean());
     return swing == null ? up : up.subtract(swing.move.scale(1.5));
   }
 

@@ -82,11 +82,13 @@ public final class Frame {
     shader.safeGetUniform("InvView").set(INVERSE);
     shader.safeGetUniform("Cam").set(place(camera));
     // How far into its block the camera is, so shadows can line up with the pixels on blocks
-    shader.safeGetUniform("Part").set(
-      (float) Mth.frac(camera.x),
-      (float) Mth.frac(camera.y),
-      (float) Mth.frac(camera.z)
-    );
+    shader
+      .safeGetUniform("Part")
+      .set(
+        (float) Mth.frac(camera.x),
+        (float) Mth.frac(camera.y),
+        (float) Mth.frac(camera.z)
+      );
     shader.safeGetUniform("Clock").set(clock);
     shader.safeGetUniform("Low").set(Config.low() ? 1F : 0F);
   }

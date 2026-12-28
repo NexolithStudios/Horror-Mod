@@ -45,11 +45,11 @@ It takes about 10 hours (30 in-game days) from the first sign to the ending.
 
 He joins as a dead regular, the one you spent the most time near. The only thing wrong with the skin is that the face is missing.
 
-| Dead regulars | His name | What he does | What he types |
-| --- | --- | --- | --- |
-| 3 | an obvious typo | doesn't hide the missing face | that person's old lines |
-| 4 | one letter off | keeps his back to you | other people's lines |
-| 5 | perfect | lets you get close, then turns around | your own lines |
+| Dead regulars | His name        | What he does                          | What he types           |
+| ------------- | --------------- | ------------------------------------- | ----------------------- |
+| 3             | an obvious typo | doesn't hide the missing face         | that person's old lines |
+| 4             | one letter off  | keeps his back to you                 | other people's lines    |
+| 5             | perfect         | lets you get close, then turns around | your own lines          |
 
 When you see the face, chat says he left and his name is gone from Tab, but he's still standing there. On a server, only the player he's following can see that the face is missing.
 
@@ -63,13 +63,13 @@ When you see the face, chat says he left and his name is gone from Tab, but he's
 
 The sun and moon become round while they're below the horizon. The next day a regular asks in chat if they were always like that.
 
-| What you see | What it means |
-| --- | --- |
-| A huge moon | he's following you tonight |
-| A swollen sun | there's a red moon tonight |
-| A red moon | someone in Tab dies tonight |
-| A face on the moon | whoever died last |
-| A black sun or moon | today you meet him |
+| What you see        | What it means               |
+| ------------------- | --------------------------- |
+| A huge moon         | he's following you tonight  |
+| A swollen sun       | there's a red moon tonight  |
+| A red moon          | someone in Tab dies tonight |
+| A face on the moon  | whoever died last           |
+| A black sun or moon | today you meet him          |
 
 The clouds get a quality setting and an off switch.
 

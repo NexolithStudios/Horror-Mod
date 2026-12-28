@@ -36,12 +36,13 @@ public final class Gloom {
       vision = GameRenderer.getNightVisionScale(me, 1);
     }
     var fear = me.getEffect(MobEffects.DARKNESS);
-    pulse = fear == null
-      ? 0
-      : 0.45F *
-        fear.getBlendFactor(me, 1) *
-        MC.options.darknessEffectScale().get().floatValue() *
-        Math.max(Mth.cos(me.tickCount * Mth.PI * 0.025F), 0);
+    pulse =
+      fear == null
+        ? 0
+        : 0.45F *
+          fear.getBlendFactor(me, 1) *
+          MC.options.darknessEffectScale().get().floatValue() *
+          Math.max(Mth.cos(me.tickCount * Mth.PI * 0.025F), 0);
   }
 
   /** Nights start out normal and end up so dark that you need a torch */
@@ -62,7 +63,8 @@ public final class Gloom {
    */
   static void close(float partial) {
     LocalPlayer me = MC.player;
-    float fear = 0, blind = 0;
+    float fear = 0,
+      blind = 0;
     var effect = me.getEffect(MobEffects.DARKNESS);
     if (effect != null) fear = effect.getBlendFactor(me, partial);
     effect = me.getEffect(MobEffects.BLINDNESS);

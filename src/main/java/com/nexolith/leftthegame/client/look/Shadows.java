@@ -26,7 +26,8 @@ final class Shadows {
   /** In pixels, the maps for the sun and the moon, and one side of what a lamp sees */
   private static int size, side;
   /** In blocks, each way from you. Sharp ones up close, and rough ones for everything else */
-  static final float NEAR = 36, FAR = 144;
+  static final float NEAR = 36,
+    FAR = 144;
   /** The big map changes so little that it can take this many frames */
   private static final int SLICES = 8;
   private static final float DEEP = 250;
@@ -348,10 +349,22 @@ final class Shadows {
     Vector3f u = WAYS[way][1];
     Vector3f r = new Vector3f(d).cross(u);
     return new Matrix4f(
-      r.x, u.x, -d.x, 0,
-      r.y, u.y, -d.y, 0,
-      r.z, u.z, -d.z, 0,
-      0, 0, 0, 1
+      r.x,
+      u.x,
+      -d.x,
+      0,
+      r.y,
+      u.y,
+      -d.y,
+      0,
+      r.z,
+      u.z,
+      -d.z,
+      0,
+      0,
+      0,
+      0,
+      1
     );
   }
 
@@ -409,11 +422,13 @@ final class Shadows {
     shader.safeGetUniform("FarMat").set(far.now());
     shader.safeGetUniform("Reach").set(NEAR, FAR);
     // Its number, and behind the point how much you see of its shadows
-    shader.safeGetUniform("Lookouts").set(
-      LOOKOUTS[0].index + LOOKOUTS[0].shown * 0.9F,
-      LOOKOUTS[1].index + LOOKOUTS[1].shown * 0.9F,
-      LOOKOUTS[0].close,
-      LOOKOUTS[1].close
-    );
+    shader
+      .safeGetUniform("Lookouts")
+      .set(
+        LOOKOUTS[0].index + LOOKOUTS[0].shown * 0.9F,
+        LOOKOUTS[1].index + LOOKOUTS[1].shown * 0.9F,
+        LOOKOUTS[0].close,
+        LOOKOUTS[1].close
+      );
   }
 }
