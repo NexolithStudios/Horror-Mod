@@ -18,7 +18,7 @@ final class Spots {
   /** The farthest dark spot they could see, if they weren't looking the other way */
   static Optional<Vec3> find(ServerPlayer player, double distance) {
     ServerLevel level = player.serverLevel();
-    Vec3 hidden = null;
+    Vec3 other = null;
     for (int i = 0; i < 60; i++) {
       double angle = level.random.nextDouble() * Mth.TWO_PI;
       // You can't see far in a forest, so every try is a bit closer
@@ -36,11 +36,13 @@ final class Spots {
       if (level.getBrightness(LightLayer.BLOCK, pos) > 3) continue;
       Vec3 spot = pos.getBottomCenter();
       if (looking(player, spot) > 0.2) continue;
-      if (sees(player, spot)) return Optional.of(spot);
-      if (hidden == null) hidden = spot;
+      boolean sees = sees(player, spot);
+      // Best is where you'd still see him when he drops onto all his limbs
+      if (sees && clear(player, spot.add(0, 2, 0))) return Optional.of(spot);
+      if (sees || other == null) other = spot;
     }
     // In a room without windows he just waits outside
-    return Optional.ofNullable(hidden);
+    return Optional.ofNullable(other);
   }
 
   /** 1 when he's in the middle of their screen, -1 when he's right behind them */

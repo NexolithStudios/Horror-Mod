@@ -15,6 +15,7 @@ public final class Presence {
   private static final Minecraft MC = Minecraft.getInstance();
   private static CollectorEntity him;
   private static float glow;
+  private static Vec3 head = Vec3.ZERO;
   private static Vec3 lean = Vec3.ZERO;
 
   public static void onTick(ClientTickEvent.Post event) {
@@ -32,10 +33,11 @@ public final class Presence {
         .multiply(1, 0, 1);
       to = away.normalize().scale(Mth.clamp((60 - away.length()) / 40, 0, 1));
       still =
+        him.isVisuallyCrawling() ||
         him.position().distanceTo(new Vec3(him.xo, him.yo, him.zo)) < 0.05;
     }
     lean = lean.lerp(to, 0.07);
-    // It goes out when he moves, and comes back slowly
+    // It goes out when he shows up somewhere else, but not when he runs
     glow = Mth.approach(glow, still ? 1 : 0, still ? 0.02F : 0.1F);
   }
 
@@ -46,8 +48,10 @@ public final class Presence {
 
   /** For the fog. A negative brightness makes it red */
   public static List<Vector4f> glow(Vec3 camera) {
-    if (him == null || glow == 0) return List.of();
-    Vector3f at = him.head.subtract(camera).toVector3f();
+    if (glow == 0) return List.of();
+    // When he's gone it fades where he was
+    if (him != null) head = him.head;
+    Vector3f at = head.subtract(camera).toVector3f();
     return List.of(new Vector4f(at, glow * -0.5F));
   }
 }

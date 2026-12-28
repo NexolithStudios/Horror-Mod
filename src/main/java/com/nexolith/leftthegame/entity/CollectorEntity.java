@@ -23,6 +23,9 @@ public final class CollectorEntity extends Mob implements GeoEntity {
   private static final RawAnimation STOOP = RawAnimation.begin().thenLoop(
     "animation.collector.stalk"
   );
+  private static final RawAnimation ESCAPE = RawAnimation.begin().thenLoop(
+    "animation.collector.seen_escape"
+  );
   private final AnimatableInstanceCache cache =
     GeckoLibUtil.createInstanceCache(this);
 
@@ -32,7 +35,8 @@ public final class CollectorEntity extends Mob implements GeoEntity {
   private ServerPlayer prey;
   /** How far away he was when he stopped here */
   private double far;
-  private int patience, unseen, leaving;
+  private int patience, unseen;
+  private Escape escape;
 
   public CollectorEntity(EntityType<CollectorEntity> type, Level level) {
     super(type, level);
@@ -40,7 +44,7 @@ public final class CollectorEntity extends Mob implements GeoEntity {
     setInvulnerable(true);
     setPersistenceRequired();
     noPhysics = true;
-    patience = random.nextInt(50, 90);
+    patience = random.nextInt(15, 30);
   }
 
   void follow(ServerPlayer prey, Vec3 spot) {
@@ -55,7 +59,7 @@ public final class CollectorEntity extends Mob implements GeoEntity {
 
   /** Backs off into the fog, and then he's gone */
   void leave() {
-    leaving = Math.max(leaving, 1);
+    if (escape == null) escape = new Escape(this, prey);
     if (prey.level() != level()) discard();
   }
 
@@ -63,17 +67,11 @@ public final class CollectorEntity extends Mob implements GeoEntity {
   public void tick() {
     super.tick();
     if (level().isClientSide()) return;
-    if (prey == null || leaving > 40) {
-      discard();
-      return;
-    }
+    boolean alone = prey == null || prey.level() != level();
+    if (alone || (escape != null && !escape.tick())) discard();
+    if (alone || escape != null) return;
     face();
     Vec3 away = away(position());
-    if (leaving > 0) {
-      leaving++;
-      setPos(position().add(away.normalize().scale(0.6)));
-      return;
-    }
     if (tickCount % 20 == 0) stoop();
     double looking = Spots.looking(prey, position());
     if (looking > 0.95 && Spots.sees(prey, position())) patience--;
@@ -124,9 +122,13 @@ public final class CollectorEntity extends Mob implements GeoEntity {
     AnimatableManager.ControllerRegistrar controllers
   ) {
     controllers.add(
-      new AnimationController<>(this, 30, state ->
-        state.setAndContinue(isCrouching() ? STOOP : STAND)
-      )
+      new AnimationController<>(this, 30, state -> {
+        if (!isVisuallyCrawling()) {
+          return state.setAndContinue(isCrouching() ? STOOP : STAND);
+        }
+        state.getController().transitionLength(5);
+        return state.setAndContinue(ESCAPE);
+      })
     );
   }
 
