@@ -1,6 +1,7 @@
 package com.nexolith.leftthegame.entity;
 
 import com.nexolith.leftthegame.Look;
+import com.nexolith.leftthegame.fake.FakePeople;
 import com.nexolith.leftthegame.memory.WorldMemory;
 import it.unimi.dsi.fastutil.HashCommon;
 import java.util.UUID;
@@ -108,7 +109,12 @@ public final class Visits {
   }
 
   private void plan(MinecraftServer server, long day) {
-    var players = server.getPlayerList().getPlayers();
+    var players = server
+      .getPlayerList()
+      .getPlayers()
+      .stream()
+      .filter(FakePeople::real)
+      .toList();
     if (players.isEmpty()) return;
     planned = day;
     int dead = Look.of(server).dead();

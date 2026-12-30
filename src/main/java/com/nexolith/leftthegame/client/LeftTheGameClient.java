@@ -13,6 +13,8 @@ import com.nexolith.leftthegame.client.look.Looks;
 import com.nexolith.leftthegame.client.look.Mood;
 import com.nexolith.leftthegame.client.look.Shaders;
 import com.nexolith.leftthegame.client.look.Sky;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -51,5 +53,9 @@ public final class LeftTheGameClient {
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Creatures::onDrawn);
     modBus.addListener(CollectorRenderer::register);
     NeoForge.EVENT_BUS.addListener(Presence::onTick);
+  }
+
+  public static void show(Component line) {
+    Minecraft.getInstance().gui.getChat().addMessage(line, null, null);
   }
 }

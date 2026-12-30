@@ -1,0 +1,368 @@
+{
+  "hello": {
+    "hear": [
+      "hi",
+      "hii",
+      "hey",
+      "heyy",
+      "hello",
+      "yo",
+      "sup",
+      "hiya",
+      "whats up",
+      "good morning"
+    ],
+    "say": [
+      "hi",
+      "hey",
+      "yo",
+      "heyy",
+      "hello",
+      "hi {you}",
+      "sup {you}",
+      "oh hey"
+    ],
+    "late": ["hi {you}", "oh youre still here", "hey. its quiet today"]
+  },
+  "how": {
+    "hear": [
+      "how are you",
+      "how r u",
+      "how are u",
+      "hru",
+      "you good",
+      "u good",
+      "hows it going"
+    ],
+    "say": ["good hbu", "im good", "pretty good", "tired lol", "good wbu"],
+    "late": ["fine i think", "good. did you sleep", "i dont feel right today"]
+  },
+  "doing": {
+    "hear": [
+      "what are you doing",
+      "what r u doing",
+      "what are u doing",
+      "what you doing",
+      "whatcha doing",
+      "wyd"
+    ]
+  },
+  "where": {
+    "hear": [
+      "where are you",
+      "where r u",
+      "where are u",
+      "where you at",
+      "where u at",
+      "coords",
+      "your coords"
+    ],
+    "say": ["{x} {z}", "im at {x} {z}", "like {x} {z}", "around {x} {z}"],
+    "late": ["{x} {z}", "close", "right behind you", "turn around"]
+  },
+  "who": {
+    "hear": [
+      "who are you",
+      "who r u",
+      "who is this",
+      "who are u",
+      "do i know you"
+    ],
+    "say": [
+      "its me",
+      "lol what",
+      "who are you",
+      "we literally played yesterday"
+    ],
+    "late": ["you know me", "who do you think", "dont you remember me"]
+  },
+  "bot": {
+    "hear": [
+      "are you a bot",
+      "r u a bot",
+      "are you real",
+      "are you an npc",
+      "are you a npc",
+      "are you ai",
+      "are you human",
+      "is this a mod",
+      "bot",
+      "npc"
+    ],
+    "say": [
+      "no??",
+      "lol no",
+      "are you",
+      "bro what",
+      "a what",
+      "do i look like one"
+    ],
+    "late": ["are you", "i was", "not anymore", "does it matter"]
+  },
+  "singleplayer": {
+    "hear": [
+      "singleplayer",
+      "single player",
+      "how did you join",
+      "how did you get here",
+      "how did you get in",
+      "how are you here",
+      "who invited you",
+      "why are you here"
+    ],
+    "say": [
+      "you gave me the ip",
+      "i just clicked join",
+      "wdym",
+      "someone sent me the ip",
+      "its on my server list"
+    ],
+    "late": ["ive been here the whole time", "you let me in", "i never left"]
+  },
+  "come": {
+    "hear": [
+      "come",
+      "come here",
+      "come to me",
+      "over here",
+      "get over here",
+      "help",
+      "help me",
+      "i need help",
+      "save me"
+    ],
+    "say": ["omw", "coming", "1 sec", "ok omw", "where"],
+    "then": "come"
+  },
+  "follow": {
+    "hear": ["follow me", "come with me", "lets go", "come on"],
+    "say": ["ok", "sure", "where are we going", "k"],
+    "then": "follow"
+  },
+  "stay": {
+    "hear": [
+      "stay here",
+      "wait here",
+      "stop following me",
+      "dont move",
+      "dont follow me"
+    ],
+    "say": ["ok", "k", "fine", "alright"],
+    "late": ["ok", "you cant make me", "for now"],
+    "then": "stay"
+  },
+  "leave": {
+    "hear": ["go away", "leave me alone", "get away from me", "get out"],
+    "say": ["ok jeez", "fine", "wow ok", "alright bye"],
+    "late": ["no", "you dont mean that", "ok. later then"],
+    "then": "leave"
+  },
+  "food": {
+    "hear": [
+      "got food",
+      "have food",
+      "any food",
+      "need food",
+      "give me food",
+      "im hungry",
+      "im starving",
+      "some food"
+    ],
+    "say": ["1 sec", "let me look", "yeah hold on", "i think i have some"],
+    "then": "give"
+  },
+  "bed": {
+    "hear": [
+      "sleep",
+      "can we sleep",
+      "lets sleep",
+      "go to bed",
+      "everyone sleep"
+    ],
+    "say": ["ok", "sure", "1 sec", "yeah its late"],
+    "late": ["ok", "i dont really sleep anymore", "someone should stay awake"],
+    "then": "sleep"
+  },
+  "thanks": {
+    "hear": ["ty", "thanks", "thank you", "thx", "tysm"],
+    "say": ["np", "yw", "no problem", "all good"]
+  },
+  "sorry": {
+    "hear": ["sorry", "my bad", "mb"],
+    "say": ["its ok", "np", "all good", "dw"]
+  },
+  "bye": {
+    "hear": [
+      "bye",
+      "cya",
+      "gtg",
+      "gn",
+      "good night",
+      "goodnight",
+      "see you",
+      "i have to go",
+      "im leaving"
+    ],
+    "say": ["bye", "cya", "gn", "see you {you}"],
+    "late": ["already?", "dont leave", "youll be back", "bye {you}"]
+  },
+  "base": {
+    "hear": [
+      "your base",
+      "your house",
+      "where do you live",
+      "have a base",
+      "have a house"
+    ],
+    "say": [
+      "dont have one yet",
+      "still looking for a spot",
+      "somewhere around here lol"
+    ],
+    "late": ["i live here", "you walked past it", "closer than you think"]
+  },
+  "loot": {
+    "hear": [
+      "diamonds",
+      "found diamonds",
+      "found iron",
+      "found a village",
+      "look what i found"
+    ],
+    "say": ["no way", "nice", "how many", "where", "lucky"]
+  },
+  "age": {
+    "hear": [
+      "how old are you",
+      "where are you from",
+      "whats your name",
+      "what is your name"
+    ],
+    "say": ["not telling lol", "why", "guess"],
+    "late": ["i forgot", "does it matter", "you already know"]
+  },
+  "seen": {
+    "hear": [
+      "did you see that",
+      "do you see that",
+      "what was that",
+      "what is that",
+      "whats that",
+      "who is that",
+      "whos that",
+      "something is following me",
+      "someone is following me",
+      "theres someone",
+      "that thing",
+      "hes following me"
+    ],
+    "say": [
+      "see what",
+      "i dont see anything",
+      "where",
+      "theres nobody there",
+      "lol stop"
+    ],
+    "late": [
+      "dont look at him",
+      "you looked at him didnt you",
+      "just keep walking",
+      "where. where is he"
+    ]
+  },
+  "fog": {
+    "hear": ["fog", "foggy", "so dark", "too dark"],
+    "say": [
+      "what fog",
+      "its always like that",
+      "turn up your render distance lol"
+    ],
+    "late": ["he likes it like this", "stay close", "dont go in there"]
+  },
+  "gone": {
+    "hear": [
+      "where is everyone",
+      "where did everyone go",
+      "where did he go",
+      "where did she go",
+      "where did they go",
+      "who left"
+    ],
+    "say": ["offline i think", "idk they just left", "probably eating"],
+    "late": ["gone", "dont ask", "they didnt leave"]
+  },
+
+  "what": {
+    "say": ["what", "huh", "wdym", "idk", "idk lol", "maybe", "?"],
+    "late": ["yes", "soon", "idk", "youll see"]
+  },
+  "welcome": {
+    "say": ["hi {you}", "wb", "wb {you}", "yo {you}", "heyy"],
+    "late": ["you came back", "hi {you}", "we were waiting"]
+  },
+  "death": {
+    "say": ["rip", "F", "oof", "lol rip", "unlucky"],
+    "late": ["not again", "rip", "another one"]
+  },
+  "advancement": { "say": ["gg", "nice", "ggs", "nice {you}"] },
+  "hit": {
+    "say": ["ow", "hey", "stop", "bro", "dude", "what was that for", "??"],
+    "late": ["ow", "that doesnt hurt anymore", "do it again"]
+  },
+  "gift": { "say": ["ty", "oh thanks", "ty {you}", "nice ty", "thank you"] },
+  "empty": { "say": ["nvm im out", "sorry none left", "i ate it all lol"] },
+  "night": {
+    "say": [
+      "its getting dark",
+      "sleep?",
+      "can we sleep",
+      "does anyone have a bed",
+      "night already"
+    ],
+    "late": [
+      "stay inside tonight",
+      "close your door",
+      "he comes at night",
+      "please dont go out"
+    ]
+  },
+  "idle": {
+    "say": [
+      "this world is nice",
+      "what should we build",
+      "im so lost",
+      "my game just lagged",
+      "did you hear that",
+      "its so quiet",
+      "i need more iron",
+      "i hate creepers",
+      "we should make a farm",
+      "anyone here",
+      "nvm",
+      "found a nice spot"
+    ],
+    "late": [
+      "did someone say my name",
+      "i keep hearing footsteps",
+      "it gets darker every day",
+      "there were six of us last night",
+      "theres something in the trees",
+      "is he still there",
+      "dont turn around"
+    ]
+  },
+
+  "chop": { "say": ["getting wood", "chopping trees", "i need more wood"] },
+  "mine": { "say": ["mining", "looking for iron", "digging", "getting stone"] },
+  "craft": { "say": ["making tools", "crafting", "1 sec crafting"] },
+  "wander": {
+    "say": ["exploring", "just looking around", "looking for a good spot"]
+  },
+  "visit": { "say": ["nothing lol", "just hanging out", "watching you"] },
+  "rest": { "say": ["nothing", "sorting my inventory", "just chilling"] },
+  "fight": { "say": ["fighting", "getting food", "1 sec"] },
+  "sleep": { "say": ["sleeping", "going to bed", "im tired"] },
+  "climb": {
+    "say": ["im stuck", "trying to get out of here", "i fell in a hole lol"]
+  }
+}

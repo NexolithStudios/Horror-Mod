@@ -1,6 +1,8 @@
 package com.nexolith.leftthegame;
 
+import com.nexolith.leftthegame.client.LeftTheGameClient;
 import com.nexolith.leftthegame.fake.FakePeople;
+import com.nexolith.leftthegame.fake.Line;
 import com.nexolith.leftthegame.memory.WorldMemory;
 import it.unimi.dsi.fastutil.HashCommon;
 import java.util.Locale;
@@ -56,8 +58,11 @@ public record Look(
 
   public static void register(RegisterPayloadHandlersEvent event) {
     event
-      .registrar("2")
+      .registrar("3")
       .playToClient(TYPE, CODEC, (look, context) -> current = look)
+      .playToClient(Line.TYPE, Line.CODEC, (line, context) ->
+        LeftTheGameClient.show(line.text())
+      )
       .playToClient(
         Omen.TYPE,
         Omen.CODEC,

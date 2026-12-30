@@ -2,6 +2,7 @@
   "required": true,
   "package": "com.nexolith.leftthegame.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": ["ChunkMapMixin", "SleepStatusMixin"],
   "client": [
     "BlockLightEngineMixin",
     "ClientChunkCacheMixin",

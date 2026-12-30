@@ -10,11 +10,11 @@ It takes about 10 hours (30 in-game days) from the first sign to the ending.
 - [x] Fog, light rays and colors that get 20% worse with every dead regular
 - [x] Torches and lanterns held in 3D that light up blocks
 - [x] The Collector follows you at night
+- [x] Fakes you can meet, who play and chat like real people
 
 ## To do, in this order
 
 - [ ] New skies
-- [ ] Fakes you can meet, with chat
 - [ ] Deformed players
 - [ ] The Collector's disguise
 - [ ] A director that picks who, what and when
